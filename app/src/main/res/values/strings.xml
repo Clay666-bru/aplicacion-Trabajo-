@@ -1,0 +1,417 @@
+<resources>
+    <string name="app_name">Taller Arechigas</string>
+
+    <!-- Datos del taller -->
+    <string name="taller_nombre">Taller Eléctrico y Refrigeración Arechigas</string>
+    <string name="taller_eslogan">Servicios electrodomésticos</string>
+    <string name="taller_ciudad">Mazatlán, Sinaloa</string>
+    <string name="taller_telefono">6691992074</string>
+    <string name="taller_telefono_visible">669 199 2074</string>
+    <string name="taller_lada_pais">52</string>
+
+    <!-- Firebase (API REST). Todo se guarda dentro del nodo indicado.
+         La URL de la base (firebase_url) NO va aqui: se lee de local.properties
+         (firebase.url=...) al compilar, para no publicarla en el repositorio. -->
+    <string name="firebase_nodo" translatable="false">taller</string>
+    <!-- Opcional: token o secreto de la base si tus reglas piden auth. Déjalo vacío si no. -->
+    <string name="firebase_auth" translatable="false"></string>
+
+    <!-- Entrada -->
+    <string name="splash_titulo">Taller Arechigas</string>
+    <string name="splash_subtitulo">Reparación de línea blanca, refrigeración, plomería y electricidad</string>
+    <string name="bienvenida_titulo">¡Bienvenido!</string>
+    <string name="bienvenida_texto">Elige cómo quieres entrar a la aplicación.</string>
+    <string name="bienvenida_tecnico">Soy técnico / taller</string>
+    <string name="bienvenida_tecnico_desc">Órdenes, agenda, inventario, cotizaciones y cobros</string>
+    <string name="bienvenida_cliente">Soy cliente</string>
+    <string name="bienvenida_cliente_desc">Consulta el estatus de tu equipo y tus garantías</string>
+    <string name="bienvenida_recordar">Recordar mi elección</string>
+
+    <!-- Tablero -->
+    <string name="inicio_saludo">Panel del taller</string>
+    <string name="inicio_subtitulo">Gestión de servicio a domicilio y en taller</string>
+    <string name="stat_ordenes_activas">Órdenes activas</string>
+    <string name="stat_citas_hoy">Citas hoy</string>
+    <string name="stat_listos">Listos p/ entrega</string>
+    <string name="stat_refacciones_bajas">Refacciones bajas</string>
+    <string name="modulos">Módulos</string>
+    <string name="modulo_ordenes">Órdenes de trabajo</string>
+    <string name="modulo_ordenes_desc">Equipos, estados y evidencias</string>
+    <string name="modulo_clientes">Clientes</string>
+    <string name="modulo_clientes_desc">Historial y garantías</string>
+    <string name="modulo_agenda">Agenda y rutas</string>
+    <string name="modulo_agenda_desc">Citas por horario y zona</string>
+    <string name="modulo_inventario">Inventario</string>
+    <string name="modulo_inventario_desc">Refacciones taller y unidad</string>
+    <string name="modulo_cotizaciones">Cotizaciones</string>
+    <string name="modulo_cotizaciones_desc">Mano de obra + refacciones</string>
+    <string name="modulo_cobros">Cobros y recibos</string>
+    <string name="modulo_cobros_desc">Pagos y comprobantes PDF</string>
+    <string name="modulo_portal">Portal del cliente</string>
+    <string name="modulo_portal_desc">Consulta por folio</string>
+    <string name="modulo_acerca">Nuestros servicios</string>
+    <string name="modulo_acerca_desc">Contacto y publicidad</string>
+    <string name="sincronizar">Sincronizar</string>
+    <string name="cambiar_modo">Cambiar modo de entrada</string>
+
+    <!-- Estado de conexión -->
+    <string name="conexion_ok">En línea · todo sincronizado</string>
+    <string name="conexion_pendientes">%1$d cambio(s) pendientes de subir</string>
+    <string name="conexion_sin_red">Sin conexión · trabajando en modo offline (%1$d pendientes)</string>
+    <string name="conexion_sin_permiso">Firebase negó el permiso. Revisa las reglas del nodo /taller (ver database.rules.json).</string>
+    <string name="sincronizado">Sincronizado con Firebase</string>
+    <string name="guardado">Guardado</string>
+    <string name="guardado_offline">Guardado en el teléfono. Se subirá al recuperar señal.</string>
+
+    <!-- Genéricos -->
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="editar">Editar</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="buscar">Buscar…</string>
+    <string name="agregar">Agregar</string>
+    <string name="todos">Todos</string>
+    <string name="hoy">Hoy</string>
+    <string name="sin_datos">Aún no hay registros</string>
+    <string name="sin_resultados">No hay coincidencias con la búsqueda</string>
+    <string name="campo_obligatorio">Campo obligatorio</string>
+    <string name="confirmar_eliminar">¿Eliminar este registro? No se puede deshacer.</string>
+    <string name="error_generico">Ocurrió un error: %1$s</string>
+    <string name="cargando">Cargando…</string>
+    <string name="llamar">Llamar</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="abrir_mapa">Abrir en mapas</string>
+    <string name="compartir">Compartir</string>
+    <string name="no_hay_app">No hay una aplicación para abrir esto</string>
+    <string name="sin_telefono">El cliente no tiene teléfono registrado</string>
+    <string name="sin_direccion">No hay dirección registrada</string>
+    <string name="seleccionar">Seleccionar…</string>
+    <string name="ninguno">— Ninguno —</string>
+
+    <!-- Estados de la orden -->
+    <string name="estado_recibido">Recibido</string>
+    <string name="estado_diagnostico">En diagnóstico</string>
+    <string name="estado_esperando">Esperando refacción</string>
+    <string name="estado_reparacion">En reparación</string>
+    <string name="estado_listo">Listo para entrega</string>
+    <string name="estado_entregado">Entregado</string>
+
+    <!-- Órdenes -->
+    <string name="ordenes_titulo">Órdenes de trabajo</string>
+    <string name="orden_nueva">Nueva orden</string>
+    <string name="orden_editar">Editar orden</string>
+    <string name="orden_detalle">Orden %1$s</string>
+    <string name="orden_cliente">Cliente</string>
+    <string name="orden_cliente_nuevo">+ Registrar cliente nuevo</string>
+    <string name="orden_aparato">Tipo de aparato</string>
+    <string name="orden_marca">Marca</string>
+    <string name="orden_modelo">Modelo</string>
+    <string name="orden_serie">Número de serie</string>
+    <string name="orden_falla">Falla reportada</string>
+    <string name="orden_ubicacion">Ubicación del servicio</string>
+    <string name="orden_direccion">Dirección (si es a domicilio)</string>
+    <string name="orden_estado">Estado</string>
+    <string name="orden_diagnostico">Diagnóstico técnico</string>
+    <string name="orden_notas">Notas técnicas (para no repetir fallas)</string>
+    <string name="orden_garantia_dias">Días de garantía</string>
+    <string name="orden_seccion_equipo">Equipo</string>
+    <string name="orden_seccion_servicio">Servicio</string>
+    <string name="orden_seccion_estado">Estado del servicio</string>
+    <string name="orden_seccion_tecnico">Diagnóstico y notas técnicas</string>
+    <string name="orden_seccion_evidencias">Evidencias (antes / después)</string>
+    <string name="orden_seccion_firma">Firma del cliente</string>
+    <string name="orden_seccion_cotizaciones">Cotizaciones</string>
+    <string name="orden_seccion_pagos">Cobros</string>
+    <string name="orden_seccion_historial">Historial del estado</string>
+    <string name="orden_guardar_notas">Guardar diagnóstico</string>
+    <string name="orden_ingreso">Ingreso: %1$s</string>
+    <string name="orden_entregado_el">Entregado: %1$s</string>
+    <string name="orden_sin_firma">Aún no se recoge la firma</string>
+    <string name="orden_firmado_por">Firmado por %1$s · %2$s</string>
+    <string name="orden_recoger_firma">Recoger firma</string>
+    <string name="orden_foto_antes">Foto antes</string>
+    <string name="orden_foto_despues">Foto después</string>
+    <string name="orden_galeria">Desde galería</string>
+    <string name="orden_sin_evidencias">Sin fotos todavía</string>
+    <string name="orden_nueva_cotizacion">Nueva cotización</string>
+    <string name="orden_registrar_pago">Registrar pago</string>
+    <string name="orden_sin_cotizaciones">Sin cotizaciones</string>
+    <string name="orden_sin_pagos">Sin pagos registrados</string>
+    <string name="orden_total_pagado">Pagado: %1$s · Saldo: %2$s</string>
+    <string name="orden_avisar_titulo">¿Avisar al cliente?</string>
+    <string name="orden_avisar_estado">Enviar aviso por WhatsApp</string>
+    <string name="orden_mismo_equipo">⚠ Este equipo ya vino %1$d vez/veces. Revisa las notas técnicas anteriores.</string>
+    <string name="orden_garantia_vigente">Garantía vigente hasta %1$s</string>
+    <string name="orden_garantia_vencida">Garantía vencida el %1$s</string>
+    <string name="orden_garantia_pendiente">%1$d días de garantía a partir de la entrega</string>
+    <string name="orden_foto_procesando">Procesando foto…</string>
+    <string name="orden_seccion_fotos">Fotos del equipo (opcional)</string>
+    <string name="orden_fotos_ayuda">Si se requiere, toma fotos de cómo llega el equipo (placa, daños, falla visible). Se guardan en Firebase como evidencia \"antes\" de la orden.</string>
+    <string name="orden_tomar_foto">Tomar foto</string>
+    <string name="orden_fotos_subiendo">Subiendo %1$d foto(s) a Firebase…</string>
+    <string name="orden_fotos_contador">%1$d foto(s) lista(s) para guardar</string>
+    <string name="orden_foto_quitar">¿Quitar esta foto de la orden?</string>
+    <string name="quitar">Quitar</string>
+    <string name="orden_evidencia_tipo_antes">ANTES</string>
+    <string name="orden_evidencia_tipo_despues">DESPUÉS</string>
+    <string name="orden_evidencia_eliminar">¿Eliminar esta foto?</string>
+    <string name="orden_elige_cliente">Selecciona o registra un cliente</string>
+    <string name="ubicacion_taller">Taller</string>
+    <string name="ubicacion_domicilio">Domicilio</string>
+    <string name="filtro_activas">Activas</string>
+
+    <!-- Clientes -->
+    <string name="clientes_titulo">Clientes</string>
+    <string name="cliente_nuevo">Nuevo cliente</string>
+    <string name="cliente_editar">Editar cliente</string>
+    <string name="cliente_nombre">Nombre completo</string>
+    <string name="cliente_telefono">Teléfono / WhatsApp (10 dígitos)</string>
+    <string name="cliente_email">Correo (opcional)</string>
+    <string name="cliente_direccion">Dirección</string>
+    <string name="cliente_zona">Zona / colonia</string>
+    <string name="cliente_notas">Notas</string>
+    <string name="cliente_historial">Historial de reparaciones</string>
+    <string name="cliente_garantias">Garantías vigentes</string>
+    <string name="cliente_sin_garantias">No tiene garantías vigentes</string>
+    <string name="cliente_ordenes_conteo">%1$d orden(es) · %2$d garantía(s) vigente(s)</string>
+    <string name="cliente_ordenes">%1$d orden(es)</string>
+    <string name="cliente_garantias_conteo">%1$d garantía(s)</string>
+    <string name="cliente_nueva_orden">Nueva orden para este cliente</string>
+    <string name="cliente_nueva_cita">Agendar cita</string>
+
+    <!-- Agenda -->
+    <string name="agenda_titulo">Agenda y rutas</string>
+    <string name="cita_nueva">Nueva cita</string>
+    <string name="cita_editar">Editar cita</string>
+    <string name="cita_fecha">Fecha</string>
+    <string name="cita_hora">Hora</string>
+    <string name="cita_motivo">Motivo / aparato</string>
+    <string name="cita_orden">Orden relacionada (opcional)</string>
+    <string name="cita_confirmar">Enviar confirmación</string>
+    <string name="cita_en_camino">Técnico en camino</string>
+    <string name="cita_completar">Completada</string>
+    <string name="cita_ruta">Ruta</string>
+    <string name="cita_estado_programada">Programada</string>
+    <string name="cita_estado_confirmada">Confirmada</string>
+    <string name="cita_estado_en_camino">En camino</string>
+    <string name="cita_estado_completada">Completada</string>
+    <string name="cita_estado_cancelada">Cancelada</string>
+    <string name="cita_cancelar">Cancelar cita</string>
+    <string name="cita_acciones">Acciones de la cita</string>
+    <string name="agenda_proximas">Próximas</string>
+    <string name="agenda_resumen">%1$d cita(s) pendiente(s)</string>
+    <string name="agenda_ruta_zona">Abrir ruta de la zona</string>
+    <string name="agenda_ruta_vacia">No hay citas pendientes con dirección para hoy</string>
+
+    <!-- Inventario -->
+    <string name="inventario_titulo">Inventario de refacciones</string>
+    <string name="refaccion_nueva">Nueva refacción</string>
+    <string name="refaccion_editar">Editar refacción</string>
+    <string name="refaccion_nombre">Nombre de la pieza</string>
+    <string name="refaccion_codigo">Código / número de parte</string>
+    <string name="refaccion_compatible">Compatible con (marca/aparato)</string>
+    <string name="refaccion_stock_taller">Existencia en taller</string>
+    <string name="refaccion_stock_movil">Existencia en unidad móvil</string>
+    <string name="refaccion_minimo">Mínimo para pedir</string>
+    <string name="refaccion_costo">Costo</string>
+    <string name="refaccion_precio">Precio al cliente</string>
+    <string name="refaccion_existencias">Taller: %1$d · Unidad: %2$d · Mín: %3$d</string>
+    <string name="refaccion_faltante">PEDIR</string>
+    <string name="refaccion_cargar_unidad">Sin piezas en la unidad</string>
+    <string name="filtro_faltantes">Por pedir</string>
+    <string name="filtro_unidad_vacia">Unidad sin pieza</string>
+    <string name="inventario_lista_pedido">Compartir lista de pedido</string>
+    <string name="inventario_pedido_vacio">No hay refacciones por pedir</string>
+    <string name="inventario_pedido_titulo">Lista de pedido – %1$s</string>
+    <string name="inventario_pedido_linea">• %1$s (%2$s): hay %3$d, mínimo %4$d</string>
+    <string name="inventario_mover">Mover a la unidad</string>
+    <string name="inventario_mover_cantidad">¿Cuántas piezas pasar del taller a la unidad móvil?</string>
+    <string name="inventario_sin_stock">No hay suficientes piezas en el taller</string>
+
+    <!-- Cotizaciones -->
+    <string name="cotizaciones_titulo">Cotizaciones</string>
+    <string name="cotizacion_nueva">Nueva cotización</string>
+    <string name="cotizacion_editar">Cotización %1$s</string>
+    <string name="cotizacion_orden">Orden de trabajo</string>
+    <string name="cotizacion_mano_obra">Mano de obra</string>
+    <string name="cotizacion_refacciones">Refacciones y materiales</string>
+    <string name="cotizacion_agregar_refaccion">Agregar del inventario</string>
+    <string name="cotizacion_agregar_otro">Agregar otro concepto</string>
+    <string name="cotizacion_iva" formatted="false">Agregar IVA (16%)</string>
+    <string name="cotizacion_notas">Notas / condiciones</string>
+    <string name="cotizacion_subtotal">Subtotal: %1$s</string>
+    <string name="cotizacion_iva_monto">IVA: %1$s</string>
+    <string name="cotizacion_total">Total: %1$s</string>
+    <string name="cotizacion_enviar">Enviar para aprobación</string>
+    <string name="cotizacion_aprobar">Aprobada</string>
+    <string name="cotizacion_rechazar">Rechazada</string>
+    <string name="cotizacion_estado_pendiente">Pendiente</string>
+    <string name="cotizacion_estado_aprobada">Aprobada</string>
+    <string name="cotizacion_estado_rechazada">Rechazada</string>
+    <string name="cotizacion_cantidad">Cantidad</string>
+    <string name="cotizacion_descripcion">Descripción</string>
+    <string name="cotizacion_precio_unit">Precio unitario</string>
+    <string name="cotizacion_linea">%1$d × %2$s</string>
+    <string name="cotizacion_descontar_titulo">¿Descontar refacciones del inventario?</string>
+    <string name="cotizacion_descontar_taller">Del taller</string>
+    <string name="cotizacion_descontar_unidad">De la unidad móvil</string>
+    <string name="cotizacion_descontar_no">No descontar</string>
+    <string name="cotizacion_requiere_orden">Selecciona la orden de trabajo</string>
+    <string name="cotizacion_vacia">Agrega mano de obra o al menos una refacción</string>
+
+    <!-- Cobros -->
+    <string name="cobros_titulo">Cobros y recibos</string>
+    <string name="pago_nuevo">Registrar pago</string>
+    <string name="pago_concepto">Concepto</string>
+    <string name="pago_monto">Monto</string>
+    <string name="pago_metodo">Método de pago</string>
+    <string name="pago_referencia">Referencia / últimos 4 dígitos</string>
+    <string name="pago_factura">El cliente requiere factura</string>
+    <string name="pago_rfc">RFC del cliente</string>
+    <string name="pago_recibo">Generar recibo PDF</string>
+    <string name="pago_concepto_default">Servicio de reparación %1$s</string>
+    <string name="pago_saldo_sugerido">Saldo pendiente sugerido: %1$s</string>
+    <string name="metodo_efectivo">Efectivo</string>
+    <string name="metodo_transferencia">Transferencia</string>
+    <string name="metodo_tarjeta">Tarjeta</string>
+    <string name="cobros_total_hoy">Cobrado hoy: %1$s</string>
+
+    <!-- Recibo PDF -->
+    <string name="recibo_titulo">RECIBO DE PAGO</string>
+    <string name="recibo_folio">Folio: %1$s</string>
+    <string name="recibo_fecha">Fecha: %1$s</string>
+    <string name="recibo_cliente">Cliente: %1$s</string>
+    <string name="recibo_telefono">Teléfono: %1$s</string>
+    <string name="recibo_orden">Orden de trabajo: %1$s</string>
+    <string name="recibo_concepto">Concepto: %1$s</string>
+    <string name="recibo_metodo">Método de pago: %1$s</string>
+    <string name="recibo_referencia">Referencia: %1$s</string>
+    <string name="recibo_monto">TOTAL PAGADO: %1$s</string>
+    <string name="recibo_rfc">Factura solicitada · RFC: %1$s</string>
+    <string name="recibo_gracias">¡Gracias por su preferencia! Conserve este comprobante para hacer válida su garantía.</string>
+    <string name="recibo_contacto">WhatsApp: %1$s · %2$s</string>
+    <string name="recibo_compartir">Enviar recibo</string>
+
+    <!-- Firma -->
+    <string name="firma_titulo">Firma del cliente</string>
+    <string name="firma_instrucciones">Pida al cliente que firme dentro del recuadro para dar por recibido el trabajo.</string>
+    <string name="firma_nombre">Nombre de quien firma</string>
+    <string name="firma_limpiar">Limpiar</string>
+    <string name="firma_vacia">La firma está vacía</string>
+
+    <!-- Portal del cliente -->
+    <string name="portal_titulo">Consulta tu equipo</string>
+    <string name="portal_texto">Escribe el folio de tu orden y los últimos 4 dígitos de tu teléfono. No necesitas llamarnos.</string>
+    <string name="portal_folio">Folio (ej. TA-261128-1234)</string>
+    <string name="portal_telefono">Últimos 4 dígitos del teléfono</string>
+    <string name="portal_consultar">Consultar</string>
+    <string name="portal_no_encontrado">No encontramos una orden con esos datos. Revisa el folio.</string>
+    <string name="portal_estado_actual">Estado actual</string>
+    <string name="portal_mis_equipos">Tus equipos y garantías</string>
+    <string name="portal_contactar">Escribir al taller</string>
+    <string name="portal_mensaje">Hola, quiero información sobre mi orden %1$s.</string>
+    <string name="portal_progreso">Paso %1$d de %2$d</string>
+
+    <!-- Acerca -->
+    <string name="acerca_titulo">Nuestros servicios</string>
+    <string name="acerca_texto">Mantenimiento y reparación en Mazatlán de minisplits y aires de ventana, lavadoras y secadoras, refrigeradores y congeladores, plomería y electricidad en general, boilers y regaderas eléctricas. Servicio a domicilio con atención rápida y garantizada.</string>
+    <string name="acerca_whatsapp">Escríbenos por WhatsApp</string>
+    <string name="acerca_llamar">Llamar al taller</string>
+    <string name="acerca_mensaje">Hola, me gustaría agendar un servicio.</string>
+
+    <!-- Mensajes automáticos al cliente (WhatsApp) -->
+    <string name="msg_orden_recibida">Hola %1$s, recibimos su %2$s. Su folio es %3$s. Puede consultar el estatus en la app de Taller Arechigas con su folio y los últimos 4 dígitos de su teléfono.</string>
+    <string name="msg_estado">Hola %1$s, su %2$s (folio %3$s) cambió a: *%4$s*. %5$s</string>
+    <string name="msg_estado_listo_extra">¡Ya puede pasar por él o agendamos la entrega!</string>
+    <string name="msg_cita_confirmacion">Hola %1$s, le confirmamos su cita de servicio con Taller Arechigas el %2$s en %3$s. Motivo: %4$s. Responda este mensaje si necesita cambiarla.</string>
+    <string name="msg_en_camino">Hola %1$s, el técnico de Taller Arechigas ya va en camino a %2$s. ¡Llegamos en breve!</string>
+    <string name="msg_cotizacion">Hola %1$s, le compartimos la cotización %2$s para su %3$s:\n\n%4$s\n\n*TOTAL: %5$s*\n\n¿Nos autoriza la reparación? Responda SÍ para continuar.</string>
+    <string name="msg_recibo">Hola %1$s, le enviamos su recibo %2$s por %3$s. ¡Gracias por su preferencia!</string>
+
+    <!-- Mantenimiento preventivo -->
+    <string name="modulo_mantenimiento">Mantenimiento</string>
+    <string name="modulo_mantenimiento_desc">Preventivo de minisplits, lavadoras…</string>
+    <string name="mant_titulo">Mantenimiento preventivo</string>
+    <string name="mant_nuevo">Programar mantenimiento</string>
+    <string name="mant_editar">Editar mantenimiento</string>
+    <string name="mant_estado_vencido">Vencido</string>
+    <string name="mant_estado_semana">Esta semana</string>
+    <string name="mant_estado_proximo">Este mes</string>
+    <string name="mant_estado_corriente">Al corriente</string>
+    <string name="mant_estado_pausado">Pausado</string>
+    <string name="mant_filtro_atender">Por atender</string>
+    <string name="mant_filtro_vencidos">Vencidos</string>
+    <string name="mant_filtro_30">Próximos 30 días</string>
+    <string name="mant_filtro_pausados">Pausados</string>
+    <string name="mant_seccion_equipo">Equipo</string>
+    <string name="mant_seccion_programa">Programa de servicio</string>
+    <string name="mant_seccion_servicio">Qué incluye el servicio</string>
+    <string name="mant_ubicacion">Ubicación (ej. recámara principal)</string>
+    <string name="mant_frecuencia">Frecuencia</string>
+    <string name="mant_ultimo">Último servicio</string>
+    <string name="mant_proximo">Próximo servicio</string>
+    <string name="mant_sin_registro">Sin registro</string>
+    <string name="mant_nunca">Último: sin registro</string>
+    <string name="mant_ultimo_boton">Último: %1$s</string>
+    <string name="mant_proximo_boton">Próximo: %1$s</string>
+    <string name="mant_tareas">Tareas (una por renglón)</string>
+    <string name="mant_tareas_plantilla">Usar tareas sugeridas</string>
+    <string name="mant_precio">Precio del servicio</string>
+    <string name="mant_notas">Notas</string>
+    <string name="mant_activo">Recordarme este mantenimiento</string>
+    <string name="mant_elige_aparato">Escribe o elige el tipo de equipo</string>
+    <string name="mant_cada_n">Cada %1$d meses</string>
+    <string name="mant_tareas_default">revisión y limpieza general</string>
+    <string name="mant_tareas_y_mas">%1$s y más</string>
+    <string name="mant_resumen">Vencidos: %1$d · Esta semana: %2$d</string>
+    <string name="mant_vence_hoy">Toca hoy</string>
+    <string name="mant_vence_manana">Toca mañana</string>
+    <string name="mant_vence_en">En %1$d días</string>
+    <string name="mant_vencido_hace">Atrasado %1$d días</string>
+    <string name="mant_ultimo_fue">Último: %1$s</string>
+    <string name="mant_ruta">Ruta de los que se ven</string>
+    <string name="mant_recordar">Recordar al cliente (WhatsApp)</string>
+    <string name="mant_agendar">Agendar cita</string>
+    <string name="mant_realizado">Marcar como realizado</string>
+    <string name="mant_historial">Ver servicios anteriores</string>
+    <string name="mant_pausar">Pausar recordatorio</string>
+    <string name="mant_reanudar">Reanudar recordatorio</string>
+    <string name="mant_sin_historial">Todavía no hay servicios registrados.</string>
+    <string name="mant_hecho_titulo">Servicio realizado</string>
+    <string name="mant_hecho_notas">Qué se hizo / observaciones</string>
+    <string name="mant_hecho_siguiente">El siguiente servicio será el %1$s</string>
+    <string name="mant_cita_motivo">Mantenimiento preventivo: %1$s</string>
+    <string name="mant_del_cliente">Mantenimientos programados</string>
+    <string name="mant_cliente_sin">Sin mantenimientos programados.</string>
+    <string name="mant_programar_equipo">Programar mantenimiento</string>
+    <string name="mant_aviso_tablero">Mantenimientos por atender esta semana: %1$d. Toca para verlos.</string>
+    <string name="mant_notif_canal">Recordatorios de mantenimiento</string>
+    <string name="mant_notif_canal_desc">Aviso diario de los mantenimientos preventivos que ya tocan.</string>
+    <string name="mant_notif_titulo">Mantenimientos por atender</string>
+    <string name="mant_notif_texto">Vencidos: %1$d · Próximos 3 días: %2$d</string>
+    <string name="portal_mis_mantenimientos">Mis próximos mantenimientos</string>
+    <string name="msg_mant_recordatorio">Hola %1$s, le recordamos que ya toca el mantenimiento preventivo de su %2$s. Incluye: %3$s. ¿Qué día le acomoda que pasemos? Taller Arechigas</string>
+    <string name="msg_mant_realizado">Hola %1$s, terminamos el mantenimiento de su %2$s. Le recomendamos el siguiente servicio el %3$s; nosotros le avisamos. ¡Gracias por su preferencia!</string>
+
+    <!-- PIN de técnicos -->
+    <string name="pin_titulo">Acceso de técnicos</string>
+    <string name="pin_texto">Esta parte es sólo para el personal del taller. Escribe el PIN para entrar a órdenes, clientes, inventario y cobros.</string>
+    <string name="pin_hint">PIN</string>
+    <string name="pin_entrar">Entrar</string>
+    <string name="pin_soy_cliente">Soy cliente: consultar mi equipo</string>
+    <string name="pin_incorrecto">PIN incorrecto. Te quedan %1$d intentos.</string>
+    <string name="pin_bloqueado">Demasiados intentos. Espera %1$d segundos.</string>
+    <string name="pin_sin_conexion">Se necesita internet la primera vez para validar el PIN.</string>
+    <string name="pin_corto">El PIN es de 4 a 6 números</string>
+    <string name="pin_cambiar">Cambiar PIN de técnicos</string>
+    <string name="pin_cambiar_texto">El PIN nuevo se usará en todos los teléfonos del taller.</string>
+    <string name="pin_actual">PIN actual</string>
+    <string name="pin_nuevo">PIN nuevo (4 a 6 números)</string>
+    <string name="pin_confirmar">Repite el PIN nuevo</string>
+    <string name="pin_no_coincide">Los PIN nuevos no coinciden</string>
+    <string name="pin_actual_mal">El PIN actual no es correcto</string>
+    <string name="pin_cambiado">PIN cambiado. Los demás teléfonos del taller lo pedirán de nuevo.</string>
+    <string name="pin_bloquear">Bloquear y salir</string>
+</resources>

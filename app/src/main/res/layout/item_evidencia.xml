@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/miniatura"
+    android:layout_margin="4dp"
+    app:cardCornerRadius="12dp">
+
+    <ImageView
+        android:id="@+id/imagen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/orden_seccion_evidencias"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/txtTipo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/negro_translucido"
+        android:gravity="center"
+        android:paddingVertical="2dp"
+        android:textColor="@color/blanco"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        tools:text="ANTES" />
+</com.google.android.material.card.MaterialCardView>

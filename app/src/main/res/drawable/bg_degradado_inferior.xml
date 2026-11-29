@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Oscurece la parte baja de las fotos para que el texto blanco se lea -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="90"
+        android:startColor="#E60B2545"
+        android:centerColor="#660B2545"
+        android:endColor="#000B2545" />
+</shape>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="tipos_aparato">
+        <item>Refrigerador</item>
+        <item>Congelador</item>
+        <item>Lavadora</item>
+        <item>Secadora</item>
+        <item>Centro de lavado</item>
+        <item>Minisplit</item>
+        <item>Aire de ventana</item>
+        <item>Estufa</item>
+        <item>Horno de microondas</item>
+        <item>Lavavajillas</item>
+        <item>Boiler</item>
+        <item>Regadera eléctrica</item>
+        <item>Instalación eléctrica</item>
+        <item>Plomería</item>
+        <item>Otro</item>
+    </string-array>
+
+    <string-array name="marcas">
+        <item>LG</item>
+        <item>Samsung</item>
+        <item>Whirlpool</item>
+        <item>Mabe</item>
+        <item>Bosch</item>
+        <item>Electrolux</item>
+        <item>Frigidaire</item>
+        <item>GE</item>
+        <item>Brastemp</item>
+        <item>Midea</item>
+        <item>Hisense</item>
+        <item>Carrier</item>
+        <item>Mirage</item>
+        <item>Daewoo</item>
+        <item>Otra</item>
+    </string-array>
+
+    <string-array name="zonas">
+        <item>Centro</item>
+        <item>Zona Dorada</item>
+        <item>Marina</item>
+        <item>Cerritos</item>
+        <item>Sábalo Country</item>
+        <item>Infonavit Playas</item>
+        <item>Juárez</item>
+        <item>Lomas de Mazatlán</item>
+        <item>Urías</item>
+        <item>El Toreo</item>
+        <item>Villa Unión</item>
+        <item>Otra</item>
+    </string-array>
+
+    <string-array name="metodos_pago">
+        <item>@string/metodo_efectivo</item>
+        <item>@string/metodo_transferencia</item>
+        <item>@string/metodo_tarjeta</item>
+    </string-array>
+
+    <!-- Mantenimiento preventivo: frecuencias (texto y meses en el mismo orden) -->
+    <string-array name="mant_frecuencias">
+        <item>Cada mes</item>
+        <item>Cada 2 meses</item>
+        <item>Cada 3 meses</item>
+        <item>Cada 4 meses</item>
+        <item>Cada 6 meses</item>
+        <item>Cada año</item>
+    </string-array>
+    <integer-array name="mant_frecuencias_meses">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>6</item>
+        <item>12</item>
+    </integer-array>
+
+    <!-- Tareas sugeridas por tipo de equipo -->
+    <string-array name="mant_tareas_minisplit">
+        <item>Lavado de filtros</item>
+        <item>Lavado de evaporador y serpentín con hidrolavadora</item>
+        <item>Limpieza de turbina y charola de condensados</item>
+        <item>Destapar y probar la línea de drenaje</item>
+        <item>Limpieza de condensadora (unidad exterior)</item>
+        <item>Revisión de presión de gas refrigerante</item>
+        <item>Medición de amperaje y voltaje</item>
+        <item>Revisión de conexiones eléctricas y capacitor</item>
+    </string-array>
+    <string-array name="mant_tareas_aire">
+        <item>Lavado de filtros</item>
+        <item>Lavado de serpentines evaporador y condensador</item>
+        <item>Limpieza de charola y drenaje</item>
+        <item>Revisión de gas refrigerante</item>
+        <item>Medición de amperaje y revisión de capacitor</item>
+    </string-array>
+    <string-array name="mant_tareas_lavadora">
+        <item>Limpieza de filtro de pelusa y bomba de desagüe</item>
+        <item>Limpieza de tina y dispensadores</item>
+        <item>Revisión de mangueras de llenado y desagüe</item>
+        <item>Revisión de banda, transmisión y amortiguadores</item>
+        <item>Nivelación del equipo</item>
+        <item>Prueba de ciclos de lavado y centrifugado</item>
+    </string-array>
+    <string-array name="mant_tareas_secadora">
+        <item>Limpieza de filtro y alojamiento de pelusa</item>
+        <item>Limpieza del ducto de extracción</item>
+        <item>Revisión de banda y rodillos del tambor</item>
+        <item>Revisión de resistencia o quemador y termostatos</item>
+        <item>Prueba de temperatura y tiempo de secado</item>
+    </string-array>
+    <string-array name="mant_tareas_refrigerador">
+        <item>Limpieza del condensador</item>
+        <item>Revisión de empaques de las puertas</item>
+        <item>Limpieza de drenaje de deshielo</item>
+        <item>Revisión de ventiladores</item>
+        <item>Medición de temperatura y consumo</item>
+    </string-array>
+    <string-array name="mant_tareas_boiler">
+        <item>Purga y limpieza de sarro del tanque</item>
+        <item>Revisión de ánodo de sacrificio</item>
+        <item>Revisión de válvula de alivio</item>
+        <item>Revisión de piloto, quemador o resistencia</item>
+    </string-array>
+    <string-array name="mant_tareas_estufa">
+        <item>Limpieza de quemadores y espreas</item>
+        <item>Revisión de fugas de gas</item>
+        <item>Revisión de encendido y termostato del horno</item>
+    </string-array>
+    <string-array name="mant_tareas_general">
+        <item>Limpieza general del equipo</item>
+        <item>Revisión de conexiones eléctricas</item>
+        <item>Prueba de funcionamiento</item>
+    </string-array>
+</resources>

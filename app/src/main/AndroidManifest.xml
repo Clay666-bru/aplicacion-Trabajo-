@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Las fotos de evidencia usan la app de cámara del teléfono (no se pide permiso de cámara) -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <application
+        android:name=".TallerApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TallerElectricoJesusArechiga"
+        tools:targetApi="31">
+
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.TallerElectricoJesusArechiga.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.BienvenidaActivity" />
+        <activity android:name=".ui.MainActivity" />
+        <activity android:name=".ui.PinActivity" android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".ui.ordenes.OrdenesActivity" android:parentActivityName=".ui.MainActivity" />
+        <activity android:name=".ui.ordenes.OrdenFormActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.ordenes.OrdenDetalleActivity" android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".ui.clientes.ClientesActivity" android:parentActivityName=".ui.MainActivity" />
+        <activity android:name=".ui.clientes.ClienteFormActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.clientes.ClienteDetalleActivity" />
+
+        <activity android:name=".ui.agenda.AgendaActivity" android:parentActivityName=".ui.MainActivity" />
+        <activity android:name=".ui.agenda.CitaFormActivity" android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".ui.mantenimiento.MantenimientosActivity" android:parentActivityName=".ui.MainActivity" />
+        <activity android:name=".ui.mantenimiento.MantenimientoFormActivity" android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".ui.inventario.InventarioActivity" android:parentActivityName=".ui.MainActivity" />
+        <activity android:name=".ui.inventario.RefaccionFormActivity" android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".ui.cotizaciones.CotizacionesActivity" android:parentActivityName=".ui.MainActivity" />
+        <activity android:name=".ui.cotizaciones.CotizacionFormActivity" android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".ui.cobros.PagosActivity" android:parentActivityName=".ui.MainActivity" />
+        <activity android:name=".ui.cobros.PagoFormActivity" android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.firma.FirmaActivity"
+            android:screenOrientation="fullSensor" />
+
+        <activity android:name=".ui.portal.PortalActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.acerca.AcercaActivity" />
+
+        <!-- Comparte fotos de cámara y recibos PDF sin exponer archivos -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.archivos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

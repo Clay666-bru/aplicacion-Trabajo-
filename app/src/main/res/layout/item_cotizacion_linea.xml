@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="4dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtDescripcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/texto_principal"
+            android:textSize="@dimen/texto_normal"
+            tools:text="Bomba de desagüe" />
+
+        <TextView
+            android:id="@+id/txtCantidad"
+            style="@style/Taller.Etiqueta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="2 × $350.00" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtImporte"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/azul_marca_oscuro"
+        android:textStyle="bold"
+        tools:text="$700.00" />
+
+    <ImageButton
+        android:id="@+id/btnQuitar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/eliminar"
+        android:src="@drawable/ic_close"
+        app:tint="@color/texto_secundario" />
+</LinearLayout>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base vacía: padre implícito de los estilos Taller.* -->
+    <style name="Taller" />
+
+    <style name="Taller.Tarjeta" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/radio_tarjeta</item>
+        <item name="cardElevation">@dimen/elevacion_tarjeta</item>
+        <item name="cardBackgroundColor">@color/superficie</item>
+    </style>
+
+    <style name="Taller.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <style name="Taller.Campo.Lista" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <style name="Taller.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextColor">@color/blanco</item>
+        <item name="subtitleTextColor">@color/azul_claro</item>
+        <item name="navigationIconTint">@color/blanco</item>
+    </style>
+
+    <style name="Taller.Toolbar.Tema" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@color/blanco</item>
+    </style>
+
+    <style name="Taller.TituloSeccion">
+        <item name="android:textSize">@dimen/texto_normal</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/azul_marca_oscuro</item>
+        <item name="android:layout_marginBottom">@dimen/margen_chico</item>
+    </style>
+
+    <style name="Taller.Etiqueta">
+        <item name="android:textSize">@dimen/texto_chico</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+    </style>
+
+    <style name="Taller.Valor">
+        <item name="android:textSize">@dimen/texto_normal</item>
+        <item name="android:textColor">@color/texto_principal</item>
+        <item name="android:layout_marginBottom">@dimen/margen_chico</item>
+    </style>
+
+    <style name="Taller.Boton.Contorno" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_marginEnd">@dimen/margen_chico</item>
+    </style>
+
+    <style name="Taller.Boton.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_marginEnd">@dimen/margen_chico</item>
+    </style>
+
+    <style name="Taller.Boton.WhatsApp" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/verde_whatsapp_oscuro</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="iconTint">@color/blanco</item>
+    </style>
+
+    <style name="Taller.Chip.Filtro" parent="Widget.Material3.Chip.Filter">
+        <item name="android:layout_marginEnd">4dp</item>
+    </style>
+</resources>

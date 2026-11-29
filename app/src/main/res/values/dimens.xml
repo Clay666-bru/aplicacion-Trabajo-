@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margen_pantalla">16dp</dimen>
+    <dimen name="margen_chico">8dp</dimen>
+    <dimen name="margen_medio">12dp</dimen>
+    <dimen name="margen_grande">24dp</dimen>
+    <dimen name="radio_tarjeta">16dp</dimen>
+    <dimen name="elevacion_tarjeta">2dp</dimen>
+    <dimen name="alto_encabezado">220dp</dimen>
+    <dimen name="alto_banner">180dp</dimen>
+    <dimen name="icono_modulo">36dp</dimen>
+    <dimen name="icono_item">44dp</dimen>
+    <dimen name="miniatura">110dp</dimen>
+    <dimen name="alto_firma">260dp</dimen>
+    <dimen name="texto_titulo_grande">28sp</dimen>
+    <dimen name="texto_titulo">20sp</dimen>
+    <dimen name="texto_normal">15sp</dimen>
+    <dimen name="texto_chico">13sp</dimen>
+    <dimen name="texto_stat">26sp</dimen>
+</resources>

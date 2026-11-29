@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.TallerElectricoJesusArechiga" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/azul_marca</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+        <item name="colorPrimaryContainer">@color/azul_claro</item>
+        <item name="colorOnPrimaryContainer">@color/azul_marca_oscuro</item>
+        <item name="colorSecondary">@color/cian_marca</item>
+        <item name="colorOnSecondary">@color/blanco</item>
+        <item name="colorSecondaryContainer">@color/azul_claro</item>
+        <item name="colorOnSecondaryContainer">@color/azul_marca_oscuro</item>
+        <item name="colorTertiary">@color/naranja_marca</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto_principal</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="materialCardViewStyle">@style/Taller.Tarjeta</item>
+        <item name="textInputStyle">@style/Taller.Campo</item>
+        <item name="toolbarStyle">@style/Taller.Toolbar</item>
+    </style>
+
+    <!-- Pantalla de entrada: sin parpadeo blanco mientras carga la imagen -->
+    <style name="Theme.TallerElectricoJesusArechiga.Splash">
+        <item name="android:windowBackground">@color/blanco</item>
+    </style>
+</resources>

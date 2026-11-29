@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "perros": {
+      ".read": true
+    },
+    "taller": {
+      ".read": true,
+      ".write": true,
+      "ordenes": {
+        ".indexOn": ["folio", "clienteId", "estado"]
+      },
+      "citas": {
+        ".indexOn": ["fecha", "zona"]
+      }
+    }
+  }
+}

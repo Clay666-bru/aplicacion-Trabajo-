@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Encabezado con la foto del técnico trabajando -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_encabezado">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_header_taller" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_degradado_inferior" />
+
+                <LinearLayout
+                    android:id="@+id/barraSuperior"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/margen_chico">
+
+                    <ImageButton
+                        android:id="@+id/btnSync"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/sincronizar"
+                        android:src="@drawable/ic_sync"
+                        app:tint="@color/blanco" />
+
+                    <ImageButton
+                        android:id="@+id/btnPin"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/pin_cambiar"
+                        android:src="@drawable/ic_lock"
+                        app:tint="@color/blanco" />
+
+                    <ImageButton
+                        android:id="@+id/btnSalir"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/pin_bloquear"
+                        android:src="@drawable/ic_logout"
+                        app:tint="@color/blanco" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/margen_pantalla">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:importantForAccessibility="no"
+                        android:src="@mipmap/ic_launcher_round" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margen_medio"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/app_name"
+                            android:textColor="@color/blanco"
+                            android:textSize="@dimen/texto_titulo_grande"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtFecha"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/inicio_subtitulo"
+                            android:textColor="@color/azul_claro" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/txtConexion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/margen_pantalla"
+                android:layout_marginTop="@dimen/margen_medio"
+                android:background="@drawable/bg_aviso"
+                android:drawablePadding="@dimen/margen_chico"
+                android:padding="@dimen/margen_medio"
+                android:textColor="@color/aviso"
+                android:textSize="@dimen/texto_chico"
+                android:visibility="gone" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginTop="@dimen/margen_chico"
+                android:columnCount="2">
+
+            <include
+                android:id="@+id/statOrdenes"
+                layout="@layout/item_stat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/statCitas"
+                layout="@layout/item_stat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/statListos"
+                layout="@layout/item_stat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/statRefacciones"
+                layout="@layout/item_stat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            </GridLayout>
+
+            <!-- Aviso de mantenimientos preventivos que ya tocan -->
+            <TextView
+                android:id="@+id/txtAvisoMant"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/margen_pantalla"
+                android:layout_marginTop="@dimen/margen_chico"
+                android:background="@drawable/bg_aviso"
+                android:clickable="true"
+                android:drawablePadding="@dimen/margen_chico"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:padding="@dimen/margen_medio"
+                android:textColor="@color/aviso"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_build"
+                app:drawableTint="@color/aviso" />
+
+            <TextView
+                style="@style/Taller.TituloSeccion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margen_pantalla"
+                android:layout_marginTop="@dimen/margen_medio"
+                android:text="@string/modulos"
+                android:textSize="@dimen/texto_titulo" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:columnCount="2">
+
+            <include
+                android:id="@+id/modOrdenes"
+                layout="@layout/item_modulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/modClientes"
+                layout="@layout/item_modulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/modAgenda"
+                layout="@layout/item_modulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/modMantenimiento"
+                layout="@layout/item_modulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/modInventario"
+                layout="@layout/item_modulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/modCotizaciones"
+                layout="@layout/item_modulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/modCobros"
+                layout="@layout/item_modulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/modPortal"
+                layout="@layout/item_modulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp" />
+
+            <include
+                android:id="@+id/modAcerca"
+                layout="@layout/item_modulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_columnSpan="2"
+                android:layout_margin="6dp" />
+
+            </GridLayout>
+
+            <!-- Publicidad del taller: lleva a la pantalla de servicios -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPromo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margen_pantalla"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/acerca_titulo"
+                    android:src="@drawable/img_servicios" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
