@@ -7,6 +7,8 @@ App Android para **Taller Eléctrico y Refrigeración Arechigas** (Mazatlán, Si
 - **Sin conexión:** todo se guarda primero en el teléfono y se sube solo cuando regresa la señal.
 - **Recursos:** todo está separado en `res` (textos, colores, medidas, listas, imágenes e iconos).
 
+**⬇️ Descargar la app:** [TallerArechigas-v1.0.apk](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases/latest/download/TallerArechigas-v1.0.apk) · [todas las versiones](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases)
+
 | Bienvenida | PIN de técnicos | Panel |
 |---|---|---|
 | ![Bienvenida](docs/capturas/01-bienvenida.jpg) | ![PIN](docs/capturas/02-pin-tecnicos.jpg) | ![Panel](docs/capturas/03-panel.jpg) |
@@ -132,7 +134,9 @@ Copia [`database.rules.json`](database.rules.json) en **Firebase Console → Rea
 
 ## Compilar e instalar
 
-Requisitos: Android Studio reciente (AGP 9.x, Gradle 9.x), JDK 17+ y un SDK con API 37.
+**Sin compilar:** descarga el APK más reciente en [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases).
+
+**Compilando tú mismo:** requisitos: Android Studio reciente (AGP 9.x, Gradle 9.x), JDK 17+ y un SDK con API 37.
 
 1. Compila el APK de prueba:
 
@@ -206,7 +210,8 @@ app/src/main/
    - Límite de intentos y bloqueo manual.
    - Cambio de PIN desde el panel.
    - El recordatorio diario solo llega a teléfonos del taller.
-7. **Repositorio.** La URL de Firebase se movió a `local.properties` para no publicarla. El APK y la configuración local quedan fuera de git. Se agregó este README con capturas.
+7. **Repositorio.** La URL de Firebase se movió a `local.properties` para no publicarla. La configuración local queda fuera de git. Se agregó este README con capturas.
+8. **Release v1.0.** El APK más reciente se publica en [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases), no dentro del código.
 
 ## Pendientes conocidos
 
