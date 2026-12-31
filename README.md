@@ -7,7 +7,7 @@ App Android para **Taller Eléctrico y Refrigeración Arechigas** (Mazatlán, Si
 - **Sin conexión:** todo se guarda primero en el teléfono y se sube solo cuando regresa la señal.
 - **Recursos:** todo está separado en `res` (textos, colores, medidas, listas, imágenes e iconos).
 
-**⬇️ Instalar la app:** el APK de la versión 2.1 no se publica aquí; se entrega directamente al personal del taller. Los teléfonos que sigan con la versión 1.0 ya no sincronizan y hay que actualizarlos.
+**⬇️ Descargar la app:** [versión más reciente](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases/latest). Sólo abre con el PIN del taller. Los teléfonos que sigan con la versión 1.0 ya no sincronizan y hay que actualizarlos.
 
 | Primera vez en el teléfono | PIN de cada día | Inicio |
 |---|---|---|
@@ -159,7 +159,7 @@ Haz los pasos en este orden. Si publicas las reglas antes de actualizar los tel�
 
 ## Compilar e instalar
 
-**Sin compilar:** pide el APK de la versión 2.1 en el taller e instálalo encima de la versión anterior, sin desinstalarla.
+**Sin compilar:** descarga el APK más reciente en [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases/latest) e instálalo encima de la versión anterior, sin desinstalarla.
 
 **Compilando tú mismo:** requisitos: Android Studio reciente (AGP 9.x, Gradle 9.x), JDK 17+ y un SDK con API 37.
 
@@ -245,7 +245,7 @@ app/src/main/
    - PIN por teléfono, huella digital, bloqueo automático y datos cifrados.
    - Se quitó el modo cliente: ya no hay portal ni opción "Soy cliente". El módulo Clientes del taller sigue igual.
    - Barra de navegación, Inicio con acciones y pendientes, botón "Siguiente paso" y alta rápida de órdenes.
-10. **Versión 2.1: sólo PIN.** Se quitaron el correo y la contraseña. Se entra con un PIN único del taller, de 6 a 12 números, que Firebase comprueba.
+10. **Versión 2.1: sólo PIN.** Se quitaron el correo y la contraseña. Se entra con un PIN único del taller, de 6 a 12 números, que Firebase comprueba. El APK está en [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases/latest).
 
 ## Pendientes conocidos
 
