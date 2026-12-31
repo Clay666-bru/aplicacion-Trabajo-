@@ -10,56 +10,28 @@
     <string name="taller_lada_pais">52</string>
 
     <!-- Firebase (API REST). Todo se guarda dentro del nodo indicado.
-         La URL de la base (firebase_url) NO va aqui: se lee de local.properties
-         (firebase.url=...) al compilar, para no publicarla en el repositorio. -->
+         La URL (firebase_url) y la clave de API (firebase_api_key) NO van aquí: se leen de
+         local.properties al compilar, para no publicarlas en el repositorio. -->
     <string name="firebase_nodo" translatable="false">taller</string>
-    <!-- Opcional: token o secreto de la base si tus reglas piden auth. Déjalo vacío si no. -->
-    <string name="firebase_auth" translatable="false"></string>
 
     <!-- Entrada -->
     <string name="splash_titulo">Taller Arechigas</string>
     <string name="splash_subtitulo">Reparación de línea blanca, refrigeración, plomería y electricidad</string>
-    <string name="bienvenida_titulo">¡Bienvenido!</string>
-    <string name="bienvenida_texto">Elige cómo quieres entrar a la aplicación.</string>
-    <string name="bienvenida_tecnico">Soy técnico / taller</string>
-    <string name="bienvenida_tecnico_desc">Órdenes, agenda, inventario, cotizaciones y cobros</string>
-    <string name="bienvenida_cliente">Soy cliente</string>
-    <string name="bienvenida_cliente_desc">Consulta el estatus de tu equipo y tus garantías</string>
-    <string name="bienvenida_recordar">Recordar mi elección</string>
 
-    <!-- Tablero -->
-    <string name="inicio_saludo">Panel del taller</string>
-    <string name="inicio_subtitulo">Gestión de servicio a domicilio y en taller</string>
-    <string name="stat_ordenes_activas">Órdenes activas</string>
-    <string name="stat_citas_hoy">Citas hoy</string>
-    <string name="stat_listos">Listos p/ entrega</string>
-    <string name="stat_refacciones_bajas">Refacciones bajas</string>
-    <string name="modulos">Módulos</string>
-    <string name="modulo_ordenes">Órdenes de trabajo</string>
-    <string name="modulo_ordenes_desc">Equipos, estados y evidencias</string>
-    <string name="modulo_clientes">Clientes</string>
-    <string name="modulo_clientes_desc">Historial y garantías</string>
-    <string name="modulo_agenda">Agenda y rutas</string>
-    <string name="modulo_agenda_desc">Citas por horario y zona</string>
     <string name="modulo_inventario">Inventario</string>
-    <string name="modulo_inventario_desc">Refacciones taller y unidad</string>
+    <string name="modulo_inventario_desc">Piezas en el taller y en la unidad</string>
     <string name="modulo_cotizaciones">Cotizaciones</string>
-    <string name="modulo_cotizaciones_desc">Mano de obra + refacciones</string>
+    <string name="modulo_cotizaciones_desc">Presupuestos para enviar al cliente</string>
     <string name="modulo_cobros">Cobros y recibos</string>
-    <string name="modulo_cobros_desc">Pagos y comprobantes PDF</string>
-    <string name="modulo_portal">Portal del cliente</string>
-    <string name="modulo_portal_desc">Consulta por folio</string>
+    <string name="modulo_cobros_desc">Pagos y recibos en PDF</string>
     <string name="modulo_acerca">Nuestros servicios</string>
-    <string name="modulo_acerca_desc">Contacto y publicidad</string>
-    <string name="sincronizar">Sincronizar</string>
-    <string name="cambiar_modo">Cambiar modo de entrada</string>
+    <string name="modulo_acerca_desc">Volante y contacto del taller</string>
 
     <!-- Estado de conexión -->
     <string name="conexion_ok">En línea · todo sincronizado</string>
-    <string name="conexion_pendientes">%1$d cambio(s) pendientes de subir</string>
-    <string name="conexion_sin_red">Sin conexión · trabajando en modo offline (%1$d pendientes)</string>
-    <string name="conexion_sin_permiso">Firebase negó el permiso. Revisa las reglas del nodo /taller (ver database.rules.json).</string>
-    <string name="sincronizado">Sincronizado con Firebase</string>
+    <string name="conexion_pendientes">Cambios por subir: %1$d</string>
+    <string name="conexion_sin_red">Sin internet. Puedes seguir trabajando; cambios por subir: %1$d</string>
+    <string name="conexion_sin_permiso">La base de datos no dio permiso. Revisa las reglas en la consola de Firebase.</string>
     <string name="guardado">Guardado</string>
     <string name="guardado_offline">Guardado en el teléfono. Se subirá al recuperar señal.</string>
 
@@ -70,11 +42,10 @@
     <string name="editar">Editar</string>
     <string name="aceptar">Aceptar</string>
     <string name="cerrar">Cerrar</string>
-    <string name="buscar">Buscar…</string>
+    <string name="buscar">Buscar por nombre, teléfono, folio…</string>
     <string name="agregar">Agregar</string>
     <string name="todos">Todos</string>
     <string name="hoy">Hoy</string>
-    <string name="sin_datos">Aún no hay registros</string>
     <string name="sin_resultados">No hay coincidencias con la búsqueda</string>
     <string name="campo_obligatorio">Campo obligatorio</string>
     <string name="confirmar_eliminar">¿Eliminar este registro? No se puede deshacer.</string>
@@ -120,7 +91,7 @@
     <string name="orden_seccion_servicio">Servicio</string>
     <string name="orden_seccion_estado">Estado del servicio</string>
     <string name="orden_seccion_tecnico">Diagnóstico y notas técnicas</string>
-    <string name="orden_seccion_evidencias">Evidencias (antes / después)</string>
+    <string name="orden_seccion_evidencias">Fotos (antes / después)</string>
     <string name="orden_seccion_firma">Firma del cliente</string>
     <string name="orden_seccion_cotizaciones">Cotizaciones</string>
     <string name="orden_seccion_pagos">Cobros</string>
@@ -134,7 +105,7 @@
     <string name="orden_foto_antes">Foto antes</string>
     <string name="orden_foto_despues">Foto después</string>
     <string name="orden_galeria">Desde galería</string>
-    <string name="orden_sin_evidencias">Sin fotos todavía</string>
+    <string name="orden_sin_evidencias">Todavía no hay fotos</string>
     <string name="orden_nueva_cotizacion">Nueva cotización</string>
     <string name="orden_registrar_pago">Registrar pago</string>
     <string name="orden_sin_cotizaciones">Sin cotizaciones</string>
@@ -148,9 +119,9 @@
     <string name="orden_garantia_pendiente">%1$d días de garantía a partir de la entrega</string>
     <string name="orden_foto_procesando">Procesando foto…</string>
     <string name="orden_seccion_fotos">Fotos del equipo (opcional)</string>
-    <string name="orden_fotos_ayuda">Si se requiere, toma fotos de cómo llega el equipo (placa, daños, falla visible). Se guardan en Firebase como evidencia \"antes\" de la orden.</string>
+    <string name="orden_fotos_ayuda">Toma fotos de cómo llega el equipo: placa, daños o la falla. Se guardan con la orden.</string>
     <string name="orden_tomar_foto">Tomar foto</string>
-    <string name="orden_fotos_subiendo">Subiendo %1$d foto(s) a Firebase…</string>
+    <string name="orden_fotos_subiendo">Guardando %1$d foto(s)…</string>
     <string name="orden_fotos_contador">%1$d foto(s) lista(s) para guardar</string>
     <string name="orden_foto_quitar">¿Quitar esta foto de la orden?</string>
     <string name="quitar">Quitar</string>
@@ -301,18 +272,6 @@
     <string name="firma_limpiar">Limpiar</string>
     <string name="firma_vacia">La firma está vacía</string>
 
-    <!-- Portal del cliente -->
-    <string name="portal_titulo">Consulta tu equipo</string>
-    <string name="portal_texto">Escribe el folio de tu orden y los últimos 4 dígitos de tu teléfono. No necesitas llamarnos.</string>
-    <string name="portal_folio">Folio (ej. TA-261128-1234)</string>
-    <string name="portal_telefono">Últimos 4 dígitos del teléfono</string>
-    <string name="portal_consultar">Consultar</string>
-    <string name="portal_no_encontrado">No encontramos una orden con esos datos. Revisa el folio.</string>
-    <string name="portal_estado_actual">Estado actual</string>
-    <string name="portal_mis_equipos">Tus equipos y garantías</string>
-    <string name="portal_contactar">Escribir al taller</string>
-    <string name="portal_mensaje">Hola, quiero información sobre mi orden %1$s.</string>
-    <string name="portal_progreso">Paso %1$d de %2$d</string>
 
     <!-- Acerca -->
     <string name="acerca_titulo">Nuestros servicios</string>
@@ -322,7 +281,7 @@
     <string name="acerca_mensaje">Hola, me gustaría agendar un servicio.</string>
 
     <!-- Mensajes automáticos al cliente (WhatsApp) -->
-    <string name="msg_orden_recibida">Hola %1$s, recibimos su %2$s. Su folio es %3$s. Puede consultar el estatus en la app de Taller Arechigas con su folio y los últimos 4 dígitos de su teléfono.</string>
+    <string name="msg_orden_recibida">Hola %1$s, recibimos su %2$s en Taller Arechigas. Su folio es %3$s. Nosotros le avisamos por este medio cómo va.</string>
     <string name="msg_estado">Hola %1$s, su %2$s (folio %3$s) cambió a: *%4$s*. %5$s</string>
     <string name="msg_estado_listo_extra">¡Ya puede pasar por él o agendamos la entrega!</string>
     <string name="msg_cita_confirmacion">Hola %1$s, le confirmamos su cita de servicio con Taller Arechigas el %2$s en %3$s. Motivo: %4$s. Responda este mensaje si necesita cambiarla.</string>
@@ -332,7 +291,7 @@
 
     <!-- Mantenimiento preventivo -->
     <string name="modulo_mantenimiento">Mantenimiento</string>
-    <string name="modulo_mantenimiento_desc">Preventivo de minisplits, lavadoras…</string>
+    <string name="modulo_mantenimiento_desc">Equipos que tocan servicio cada cierto tiempo</string>
     <string name="mant_titulo">Mantenimiento preventivo</string>
     <string name="mant_nuevo">Programar mantenimiento</string>
     <string name="mant_editar">Editar mantenimiento</string>
@@ -386,32 +345,116 @@
     <string name="mant_del_cliente">Mantenimientos programados</string>
     <string name="mant_cliente_sin">Sin mantenimientos programados.</string>
     <string name="mant_programar_equipo">Programar mantenimiento</string>
-    <string name="mant_aviso_tablero">Mantenimientos por atender esta semana: %1$d. Toca para verlos.</string>
     <string name="mant_notif_canal">Recordatorios de mantenimiento</string>
     <string name="mant_notif_canal_desc">Aviso diario de los mantenimientos preventivos que ya tocan.</string>
     <string name="mant_notif_titulo">Mantenimientos por atender</string>
     <string name="mant_notif_texto">Vencidos: %1$d · Próximos 3 días: %2$d</string>
-    <string name="portal_mis_mantenimientos">Mis próximos mantenimientos</string>
     <string name="msg_mant_recordatorio">Hola %1$s, le recordamos que ya toca el mantenimiento preventivo de su %2$s. Incluye: %3$s. ¿Qué día le acomoda que pasemos? Taller Arechigas</string>
     <string name="msg_mant_realizado">Hola %1$s, terminamos el mantenimiento de su %2$s. Le recomendamos el siguiente servicio el %3$s; nosotros le avisamos. ¡Gracias por su preferencia!</string>
 
-    <!-- PIN de técnicos -->
-    <string name="pin_titulo">Acceso de técnicos</string>
-    <string name="pin_texto">Esta parte es sólo para el personal del taller. Escribe el PIN para entrar a órdenes, clientes, inventario y cobros.</string>
+    <!-- Barra de abajo -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_ordenes">Órdenes</string>
+    <string name="nav_agenda">Agenda</string>
+    <string name="nav_clientes">Clientes</string>
+    <string name="nav_mas">Más</string>
+
+    <!-- Inicio -->
+    <string name="inicio_hola">Hola, %1$s</string>
+    <string name="inicio_que_hacer">¿Qué quieres hacer?</string>
+    <string name="inicio_pendientes">Pendientes</string>
+    <string name="inicio_todo_al_dia">Todo al día. No hay nada pendiente.</string>
+    <string name="inicio_citas_hoy">Citas de hoy</string>
+    <string name="inicio_sin_citas">No hay citas para hoy.</string>
+    <string name="accion_orden">Recibir equipo</string>
+    <string name="accion_orden_desc">Crear una orden nueva</string>
+    <string name="accion_cita">Agendar cita</string>
+    <string name="accion_cita_desc">Visita a domicilio</string>
+    <string name="accion_cobro">Cobrar</string>
+    <string name="accion_cobro_desc">Registrar pago y recibo</string>
+    <string name="accion_mantenimiento">Mantenimiento</string>
+    <string name="accion_mantenimiento_desc">Programar servicio</string>
+    <string name="cita_renglon">%1$s · %2$s</string>
+    <plurals name="pend_listos">
+        <item quantity="one">Equipo listo para entregar</item>
+        <item quantity="other">Equipos listos para entregar</item>
+    </plurals>
+    <plurals name="pend_ordenes">
+        <item quantity="one">Orden en proceso</item>
+        <item quantity="other">Órdenes en proceso</item>
+    </plurals>
+    <plurals name="pend_mantenimientos">
+        <item quantity="one">Mantenimiento por atender</item>
+        <item quantity="other">Mantenimientos por atender</item>
+    </plurals>
+    <plurals name="pend_refacciones">
+        <item quantity="one">Refacción por pedir</item>
+        <item quantity="other">Refacciones por pedir</item>
+    </plurals>
+
+    <!-- Más -->
+    <string name="mas_trabajo">Trabajo</string>
+    <string name="mas_cuenta">Seguridad</string>
+    <string name="sincronizar">Subir y actualizar datos</string>
+    <string name="sincronizar_desc">Manda lo que hiciste sin internet</string>
+    <string name="sincronizado">Todo está al día</string>
+    <string name="bloquear">Bloquear ahora</string>
+    <string name="bloquear_desc">Pide el PIN para volver a entrar</string>
+    <string name="salir">Cerrar sesión</string>
+    <string name="salir_desc">Borra los datos del taller de este teléfono</string>
+    <string name="salir_texto">Se borrarán los datos del taller guardados en este teléfono. En la nube no se borra nada. Para volver a entrar necesitarás internet y el PIN del taller.</string>
+    <string name="salir_con_pendientes">Atención: hay %1$d cambio(s) que todavía no se suben y se perderán. Mejor conéctate a internet y toca \"Subir y actualizar datos\" antes de cerrar sesión.</string>
+    <string name="version">Versión %1$s</string>
+    <string name="conexion_rechazados">La base de datos no aceptó %1$d cambio(s). Siguen guardados aquí; en Más toca \"Subir y actualizar datos\".</string>
+    <string name="sin_datos">Aquí todavía no hay nada.\nToca el botón azul de abajo para agregar el primero.</string>
+    <string name="continuar">Continuar</string>
+
+    <!-- Órdenes: atajos -->
+    <string name="orden_siguiente">Siguiente paso: %1$s</string>
+    <string name="orden_mas_datos">Más datos (opcional)</string>
+    <string name="orden_menos_datos">Ocultar más datos</string>
+
+    <!-- Primera entrada en el teléfono -->
+    <string name="login_titulo">Escribe el PIN del taller</string>
+    <string name="login_texto">Sólo para el personal. La primera vez en este teléfono necesitas internet.</string>
+    <string name="login_incorrecto">PIN incorrecto. Si lo cambiaron, pide el nuevo.</string>
+    <string name="login_muchos_intentos">Demasiados intentos. Espera unos minutos y vuelve a probar.</string>
+    <string name="login_desactivada">El acceso del taller está desactivado</string>
+    <string name="login_sin_conexion">No hay conexión. Revisa tu internet.</string>
+    <string name="login_fallo">No se pudo entrar (%1$s)</string>
+    <string name="login_sin_autorizar">Falta autorizar el acceso</string>
+    <string name="login_sin_autorizar_texto">El PIN es correcto, pero falta agregar la cuenta del taller a la lista de Firebase.\n\nEl encargado debe agregar este código en \"tecnicos\":\n\n%1$s</string>
+    <string name="login_ya_existe">El taller ya tiene un PIN. Escríbelo aquí.</string>
+    <string name="pin_crear_titulo">Crea el PIN del taller</string>
+    <string name="pin_crear_texto">De 6 a 12 números, el mismo para todos los técnicos. No uses fechas ni números seguidos.</string>
+    <string name="pin_crear_guardar">Guardar PIN</string>
+    <string name="pin_creado_titulo">PIN guardado</string>
+    <string name="pin_creado_texto">Sólo falta activarlo en la base del taller. Cuando esté activado, toca Entrar.\n\nCódigo: %1$s</string>
+    <string name="login_codigo">Código de la cuenta</string>
+    <string name="login_copiar_codigo">Copiar código</string>
+    <string name="login_vencida">Hay que escribir otra vez el PIN del taller. Puede que lo hayan cambiado.</string>
+    <string name="login_revocada">Este teléfono ya no tiene acceso al taller</string>
+
+    <!-- PIN del taller y huella -->
+    <string name="pin_titulo">Escribe el PIN</string>
+    <string name="pin_texto">El mismo PIN para todo el taller</string>
     <string name="pin_hint">PIN</string>
     <string name="pin_entrar">Entrar</string>
-    <string name="pin_soy_cliente">Soy cliente: consultar mi equipo</string>
-    <string name="pin_incorrecto">PIN incorrecto. Te quedan %1$d intentos.</string>
-    <string name="pin_bloqueado">Demasiados intentos. Espera %1$d segundos.</string>
-    <string name="pin_sin_conexion">Se necesita internet la primera vez para validar el PIN.</string>
-    <string name="pin_corto">El PIN es de 4 a 6 números</string>
-    <string name="pin_cambiar">Cambiar PIN de técnicos</string>
-    <string name="pin_cambiar_texto">El PIN nuevo se usará en todos los teléfonos del taller.</string>
+    <string name="pin_corto">El PIN es de 6 a 12 números</string>
+    <string name="pin_debil">Muy fácil de adivinar. No uses fechas, números seguidos ni repetidos.</string>
+    <string name="pin_no_coincide">No coinciden. Vuelve a intentarlo.</string>
+    <string name="pin_incorrecto">PIN incorrecto. Intentos restantes: %1$d</string>
+    <string name="pin_agotado">Demasiados intentos. Escribe el PIN del taller con internet.</string>
+    <string name="pin_olvide">Olvidé mi PIN</string>
+    <string name="pin_olvide_texto">Pídeselo al encargado del taller. Es el mismo para todos los técnicos.\n\nNo se pierde nada de lo guardado en este teléfono.</string>
+    <string name="pin_cambiar">Cambiar el PIN del taller</string>
+    <string name="pin_cambiar_desc">Cambia para todos los teléfonos</string>
+    <string name="pin_cambiar_texto">Necesitas internet. Los demás teléfonos pedirán el PIN nuevo: avísales a los técnicos.</string>
     <string name="pin_actual">PIN actual</string>
-    <string name="pin_nuevo">PIN nuevo (4 a 6 números)</string>
+    <string name="pin_nuevo">PIN nuevo (6 a 12 números)</string>
     <string name="pin_confirmar">Repite el PIN nuevo</string>
-    <string name="pin_no_coincide">Los PIN nuevos no coinciden</string>
-    <string name="pin_actual_mal">El PIN actual no es correcto</string>
-    <string name="pin_cambiado">PIN cambiado. Los demás teléfonos del taller lo pedirán de nuevo.</string>
-    <string name="pin_bloquear">Bloquear y salir</string>
+    <string name="pin_cambiado">PIN cambiado. Avísale el nuevo a los demás.</string>
+    <string name="huella_activar">Entrar con mi huella</string>
+    <string name="huella_texto">Pon tu dedo en el lector</string>
+    <string name="huella_usar_pin">Usar PIN</string>
 </resources>

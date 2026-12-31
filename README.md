@@ -1,17 +1,17 @@
 # Taller Arechigas: app de servicio técnico
 
-App Android para **Taller Eléctrico y Refrigeración Arechigas** (Mazatlán, Sinaloa). Controla órdenes de trabajo, clientes, agenda a domicilio, mantenimiento preventivo, inventario, cotizaciones y cobros. Incluye un portal para que el cliente consulte el estatus de su equipo.
+App Android para **Taller Eléctrico y Refrigeración Arechigas** (Mazatlán, Sinaloa). Controla órdenes de trabajo, clientes, agenda a domicilio, mantenimiento preventivo, inventario, cotizaciones y cobros. Es sólo para el personal del taller: se entra con el PIN del taller.
 
 - **Lenguaje:** Kotlin, vistas XML con ViewBinding y Material 3.
-- **Datos:** Firebase Realtime Database, usada por su API REST (sin SDK de Firebase).
+- **Datos:** Firebase Realtime Database, usada por su API REST (sin SDK de Firebase), con Firebase Authentication y reglas cerradas.
 - **Sin conexión:** todo se guarda primero en el teléfono y se sube solo cuando regresa la señal.
 - **Recursos:** todo está separado en `res` (textos, colores, medidas, listas, imágenes e iconos).
 
-**⬇️ Descargar la app:** [TallerArechigas-v1.0.apk](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases/latest/download/TallerArechigas-v1.0.apk) · [todas las versiones](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases)
+**⬇️ Instalar la app:** el APK de la versión 2.1 no se publica aquí; se entrega directamente al personal del taller. El de [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases) es la versión 1.0: ya no sincroniza, porque la base de datos ahora está cerrada.
 
-| Bienvenida | PIN de técnicos | Panel |
+| Primera vez en el teléfono | PIN de cada día | Inicio |
 |---|---|---|
-| ![Bienvenida](docs/capturas/01-bienvenida.jpg) | ![PIN](docs/capturas/02-pin-tecnicos.jpg) | ![Panel](docs/capturas/03-panel.jpg) |
+| ![Primera entrada](docs/capturas/01-primera-entrada.jpg) | ![PIN](docs/capturas/02-pin.jpg) | ![Inicio](docs/capturas/03-inicio.jpg) |
 
 | Mantenimiento preventivo | Programar mantenimiento | Recordatorio diario |
 |---|---|---|
@@ -21,10 +21,17 @@ App Android para **Taller Eléctrico y Refrigeración Arechigas** (Mazatlán, Si
 
 ## Funciones
 
+### Navegación
+- **Barra de abajo** siempre a la vista: Inicio, Órdenes, Agenda, Clientes y Más.
+- **Inicio** muestra botones grandes para lo de diario (Recibir equipo, Agendar cita, Cobrar, Mantenimiento), los pendientes con su número y las citas de hoy.
+- **Más** reúne mantenimiento, cotizaciones, cobros, inventario y seguridad.
+
 ### Órdenes de trabajo
 - **Alta de orden:** cliente, tipo de aparato, marca, modelo, número de serie, falla reportada y ubicación (taller o domicilio). El folio se genera solo (`TA-aaMMdd-NNNN`).
 - **Fotos opcionales al crear la orden:** desde la cámara o la galería. Se guardan en Firebase como JPEG reducido (máx. 1024 px).
 - **Estados con historial:** Recibido → Diagnóstico → Esperando refacción → En reparación → Listo para entrega → Entregado.
+- **Botón "Siguiente paso"** en la orden: avanza el estado con un toque.
+- **Alta rápida:** al crear una orden sólo se ve lo indispensable; modelo, serie, estado y garantía están en "Más datos (opcional)".
 - **Evidencias:** fotos de antes y después, notas de diagnóstico y firma digital del cliente.
 - **Garantía:** se cuenta desde la entrega (90 días por defecto).
 - **Aviso por WhatsApp** al cliente cuando el equipo cambia de estado o ya está listo.
@@ -56,7 +63,7 @@ App Android para **Taller Eléctrico y Refrigeración Arechigas** (Mazatlán, Si
   - Marcar como realizado, con notas y precio: guarda el historial y programa el siguiente servicio.
   - Ver servicios anteriores, pausar o reanudar.
 - **Aviso diario** (alrededor de las 8:00) con los mantenimientos vencidos o que tocan en los próximos 3 días.
-- El panel muestra un aviso con los mantenimientos de esta semana.
+- Inicio muestra cuántos mantenimientos hay por atender.
 
 ### Inventario
 - Refacciones del **taller** y de la **unidad móvil**, con stock mínimo y aviso de "por pedir".
@@ -71,49 +78,67 @@ App Android para **Taller Eléctrico y Refrigeración Arechigas** (Mazatlán, Si
 - Pagos en efectivo, transferencia o tarjeta.
 - Recibo en PDF con el logo, listo para compartir.
 
-### Portal del cliente
-- Con su **folio** y los **últimos 4 dígitos de su teléfono**, el cliente ve el estatus y el historial de su equipo.
-- También ve sus garantías y sus próximos mantenimientos.
-
 ### Modo sin conexión
 - Cada cambio se guarda en el teléfono y queda en una cola.
 - WorkManager lo sube a Firebase en cuanto hay internet.
-- El panel avisa cuando hay cambios pendientes o cuando Firebase niega el permiso.
+- Inicio avisa cuando hay cambios pendientes o cuando Firebase niega el permiso.
+- Si Firebase no acepta un cambio, se aparta sin detener a los demás y se puede reintentar desde **Más**.
 
 ---
 
-## Seguridad: PIN de técnicos
+## Seguridad
 
-- **Qué protege:** el apartado del taller (órdenes, clientes, agenda, mantenimiento, inventario, cotizaciones y cobros). Si un cliente descarga la app, solo puede usar el portal.
-- **Un solo PIN para todo el taller:** en Firebase solo se guarda su huella, SHA-256 repetido con sal, en `/taller/config/pinTecnico`. Nunca se guarda el número.
-- **Se pide una vez por teléfono.** Se vuelve a pedir si alguien cambia el PIN o si se toca **Bloquear y salir**.
-- **Límite de intentos:** después de 5 PIN incorrectos se bloquea un minuto.
-- **Cambiar el PIN:** botón del candado 🔒 en el panel. El cambio aplica en todos los teléfonos.
-- **Aviso diario:** el recordatorio de mantenimientos solo llega a teléfonos desbloqueados con el PIN.
+### En la base de datos
+- **Nadie entra sin cuenta.** Firebase rechaza cualquier lectura o escritura sin sesión de Firebase Authentication.
+- **El PIN es la llave.** Hay una sola cuenta del taller y su contraseña es el PIN. Lo comprueba Firebase, no la app, y Firebase frena a quien prueba muchos PIN seguidos.
+- **Lista de acceso.** Además del PIN correcto, la cuenta debe estar en `/taller/tecnicos/{uid}`. Esa lista sólo se cambia desde la consola de Firebase.
+- **Sin borrados masivos.** Se escribe registro por registro: no se puede borrar una colección completa de un golpe.
+- **Validación.** Se rechazan registros incompletos, textos enormes, pagos negativos y fotos de más de 3 MB.
 
-> El PIN **no** está en este repositorio. Pídelo al encargado del taller.
+### En la app
+- **Un solo PIN** de 6 a 12 números para todo el taller, sin correo ni contraseña. También se puede abrir con huella digital.
+- **La primera vez en cada teléfono necesita internet.** Después el PIN también funciona sin señal.
+- **Cambiar el PIN** (en **Más**) lo cambia para todos: los demás teléfonos piden el nuevo. No acepta fechas ni números seguidos o repetidos.
+- **Se bloquea sola** al reiniciarse o tras 3 minutos fuera, sin perder lo que se estaba escribiendo.
+- **5 PIN incorrectos** obligan a comprobarlo otra vez en Firebase, con internet.
+- **Datos cifrados en el teléfono** (AES-256-GCM, llave protegida por el Android Keystore).
+- **Sin respaldos en la nube** de Google ni copia al cambiar de teléfono.
+- **Sin capturas de pantalla** ni vista previa en aplicaciones recientes.
+- **Sólo HTTPS** y sólo certificados del sistema.
+- **Cerrar sesión** borra del teléfono todos los datos del taller.
 
-> **Limitación:** el PIN protege la app, pero las reglas de Firebase siguen abiertas (`.read`/`.write: true` en `/taller`). Para proteger también la base hay que agregar Firebase Authentication y reglas por usuario.
+> Lo que no cubre: quien tenga el PIN puede ver y editar todos los registros, y no queda anotado qué técnico hizo cada cambio. Si alguien deja el taller, hay que cambiar el PIN.
 
 ---
 
 ## Configuración
 
-### 1. URL de Firebase (no se sube al repo)
+### 1. Datos de Firebase (no se suben al repo)
 
-La dirección de la base se lee de `local.properties`, que está en `.gitignore`. Agrega esta línea:
+La dirección de la base va en `local.properties`:
 
 ```properties
 firebase.url=https://TU-BASE-default-rtdb.firebaseio.com
 ```
 
-Al compilar, Gradle la convierte en el recurso `@string/firebase_url` (`resValue` en `app/build.gradle.kts`). Sin esa línea, la app abre pero no se conecta.
+La clave de API se toma del archivo `google-services.json`: descárgalo en **Configuración del proyecto → General → Tus apps** y guárdalo en la carpeta `app/`. También puedes escribirla en `local.properties` como `firebase.apikey=...`. Los dos archivos están en `.gitignore`. Sin estos datos la app abre, pero no deja entrar.
 
-El nodo raíz (`taller`) y un token opcional están en `res/values/strings.xml` (`firebase_nodo` y `firebase_auth`).
+### 2. PIN y reglas
 
-### 2. Reglas de Firebase
+Haz los pasos en este orden. Si publicas las reglas antes de actualizar los teléfonos, las versiones viejas dejan de sincronizar.
 
-Copia [`database.rules.json`](database.rules.json) en **Firebase Console → Realtime Database → Reglas** y publícalas.
+1. **Authentication → Método de acceso:** habilita **Correo electrónico/contraseña**.
+2. **Authentication → Usuarios:** agrega el usuario `tecnicos@ID-DEL-PROYECTO.firebaseapp.com`. Como contraseña pon el **PIN del taller**, de 6 a 12 números. Copia el **UID** que aparece. Para usar otro correo, escríbelo en `local.properties` como `firebase.cuenta=...`. En un teléfono que viene de la versión 2.0 no hace falta este paso: la app pide crear el PIN y muestra el código.
+3. **Realtime Database → Datos:** dentro de `taller` crea `tecnicos` y agrega un renglón: la clave es el UID y el valor es el nombre con el que saluda la app.
+4. Compila e instala la app en todos los teléfonos y comprueba que se puede entrar.
+5. **Realtime Database → Reglas:** publica [`database.rules.json`](database.rules.json).
+6. Revisa que en `tecnicos` sólo esté la cuenta del taller y borra `taller/config` (PIN compartido de la versión 1).
+
+**Dar de baja a un técnico:** cambia el PIN en **Más → Cambiar el PIN del taller**. Su teléfono deja de sincronizar en una hora como máximo y pide el PIN nuevo.
+
+**No borres la cuenta `tecnicos@…` en Authentication:** ahí vive el PIN. Sin ella los teléfonos dejan de sincronizar.
+
+**PIN olvidado:** si ningún teléfono lo recuerda, borra el usuario en Authentication, créalo otra vez con un PIN nuevo y actualiza el UID en `tecnicos`.
 
 ### 3. Estructura de datos
 
@@ -127,34 +152,36 @@ Copia [`database.rules.json`](database.rules.json) en **Firebase Console → Rea
 /taller/refacciones/{id}
 /taller/cotizaciones/{id}
 /taller/pagos/{id}
-/taller/config/pinTecnico            huella del PIN de técnicos
+/taller/tecnicos/{uid}               cuenta autorizada (sólo desde la consola)
 ```
 
 ---
 
 ## Compilar e instalar
 
-**Sin compilar:** descarga el APK más reciente en [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases).
+**Sin compilar:** pide el APK de la versión 2.1 en el taller e instálalo encima de la versión anterior, sin desinstalarla.
 
 **Compilando tú mismo:** requisitos: Android Studio reciente (AGP 9.x, Gradle 9.x), JDK 17+ y un SDK con API 37.
 
-1. Compila el APK de prueba:
+1. Compila el APK:
 
    ```powershell
-   .\gradlew.bat assembleDebug
+   .\gradlew.bat assembleRelease
    ```
 
-   El archivo queda en `app/build/outputs/apk/debug/app-debug.apk`.
+   El archivo queda en `app/build/outputs/apk/release/app-release.apk`. Usa siempre **release** en los teléfonos del taller: la versión debug permite capturas y sacar datos por cable.
 
 2. Instálalo en un teléfono conectado (USB o depuración inalámbrica):
 
    ```powershell
-   adb install -r app/build/outputs/apk/debug/app-debug.apk
+   adb install -r app/build/outputs/apk/release/app-release.apk
    ```
 
-   Para instalarlo sin computadora, manda el APK por WhatsApp (como documento) o por Drive, ábrelo en el teléfono y permite "Instalar apps de origen desconocido". Si ya estaba instalado, se actualiza encima y conserva los datos.
+   Sin computadora: manda el APK por WhatsApp (como documento) o por Drive, ábrelo en el teléfono y permite "Instalar apps de origen desconocido". Se actualiza encima y conserva lo que falte por subir.
 
-> Es un APK de prueba (debug). Para Play Store hay que generar uno firmado: **Build → Generate Signed App Bundle / APK**.
+> **Firma:** se usa la llave `debug.keystore` de la computadora donde se compila, la misma de la versión 1. Guarda una copia de `%USERPROFILE%\.android\debug.keystore`: sin ella habría que desinstalar la app para actualizarla. Para Play Store hace falta una llave propia.
+
+**Probar sin tocar los datos reales:** la versión debug puede usar los emuladores de Firebase con `adb reverse`, pasando `-Pfirebase.url`, `-Pfirebase.identidad` y `-Pfirebase.token`.
 
 ---
 
@@ -163,27 +190,28 @@ Copia [`database.rules.json`](database.rules.json) en **Firebase Console → Rea
 ```
 app/src/main/
 ├── java/com/example/tallerelectricojesusarechiga/
-│   ├── TallerApp.kt                 inicia el repositorio, la sincronización y el recordatorio
+│   ├── TallerApp.kt                 inicia cifrado, sesión, repositorio y tareas en segundo plano
 │   ├── data/
 │   │   ├── model/Modelos.kt          Cliente, Orden, Cita, Mantenimiento, Refaccion, Cotizacion, Pago…
-│   │   ├── remote/FirebaseRest.kt    GET / PUT / DELETE a la API REST de Firebase
-│   │   ├── local/AlmacenOffline.kt   copia local + cola de cambios pendientes
+│   │   ├── remote/                   FirebaseRest (base de datos) y FirebaseAuthRest (PIN)
+│   │   ├── local/AlmacenOffline.kt   copia local cifrada + cola de cambios pendientes
+│   │   ├── seguridad/                Cifrado, Boveda, Sesion y Candado (PIN y huella)
 │   │   ├── Repositorio.kt            punto único de acceso a los datos
-│   │   ├── Acceso.kt                 PIN de técnicos
 │   │   └── sync/                     SyncWorker (sube pendientes) y RecordatorioWorker (aviso diario)
 │   ├── ui/
-│   │   ├── BaseActivity.kt           barra, márgenes edge-to-edge y candado de PIN
+│   │   ├── BaseActivity.kt           barra, márgenes, candado y navegación
 │   │   ├── ListaActivity.kt          lista genérica con búsqueda y filtros
-│   │   ├── SplashActivity, BienvenidaActivity, PinActivity, MainActivity
+│   │   ├── SplashActivity, MainActivity (Inicio), MasActivity
+│   │   ├── acceso/                   LoginActivity y PinActivity
 │   │   ├── ordenes/  clientes/  agenda/  mantenimiento/
 │   │   ├── inventario/  cotizaciones/  cobros/  firma/
-│   │   └── portal/  acerca/
+│   │   └── acerca/
 │   └── util/                         formatos, WhatsApp y mapas, imágenes, recibo PDF
 └── res/
     ├── layout/          pantallas, filas y diálogos
     ├── values/          strings, colors, dimens, arrays (tareas de mantenimiento), styles, themes
     ├── drawable/        iconos vectoriales y fondos
-    ├── drawable-nodpi/  fotos del taller (splash, bienvenida, encabezado, portal, publicidad)
+    ├── drawable-nodpi/  fotos del taller (splash, bienvenida, encabezado, publicidad)
     ├── mipmap-*/        icono de la app (personaje del taller)
     ├── menu/  xml/
 ```
@@ -211,11 +239,17 @@ app/src/main/
    - Cambio de PIN desde el panel.
    - El recordatorio diario solo llega a teléfonos del taller.
 7. **Repositorio.** La URL de Firebase se movió a `local.properties` para no publicarla. La configuración local queda fuera de git. Se agregó este README con capturas.
-8. **Release v1.0.** El APK más reciente se publica en [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases), no dentro del código.
+8. **Release v1.0.** El APK de la 1.0 se publicó en [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases), no dentro del código.
+9. **Versión 2.0: seguridad y navegación.**
+   - Cuentas de Firebase Authentication, lista de técnicos y reglas cerradas. Sustituyen al PIN compartido.
+   - PIN por teléfono, huella digital, bloqueo automático y datos cifrados.
+   - Se quitó el modo cliente: ya no hay portal ni opción "Soy cliente". El módulo Clientes del taller sigue igual.
+   - Barra de navegación, Inicio con acciones y pendientes, botón "Siguiente paso" y alta rápida de órdenes.
+10. **Versión 2.1: sólo PIN.** Se quitaron el correo y la contraseña. Se entra con un PIN único del taller, de 6 a 12 números, que Firebase comprueba.
 
 ## Pendientes conocidos
 
 - **Videos de evidencia:** necesitan Firebase Storage. Hoy solo hay fotos.
 - **Avisos al cliente:** se abren en WhatsApp ya escritos, pero el técnico los envía. No hay envío automático.
 - **Factura CFDI:** el recibo solo registra el RFC.
-- **Seguridad de la base:** agregar Firebase Authentication y reglas por usuario.
+- **Permisos por puesto:** hoy todos los que tienen el PIN pueden ver y editar todo.

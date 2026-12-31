@@ -16,24 +16,27 @@ class PermisoDenegadoException(mensaje: String) : IOException(mensaje)
 class FirebaseRest(
     private val baseUrl: String,
     private val nodo: String,
-    private val auth: String
+    /** Entrega el token de la sesión; con true lo renueva antes. null = sin sesión. */
+    private val token: (renovar: Boolean) -> String?
 ) {
 
-    private fun url(ruta: String): URL {
+    private fun url(ruta: String, auth: String): URL {
         val limpia = ruta.trim('/')
         val sb = StringBuilder(baseUrl.trimEnd('/')).append('/').append(nodo)
         if (limpia.isNotEmpty()) sb.append('/').append(limpia)
         sb.append(".json")
-        if (auth.isNotBlank()) sb.append("?auth=").append(URLEncoder.encode(auth, "UTF-8"))
+        sb.append("?auth=").append(URLEncoder.encode(auth, "UTF-8"))
         return URL(sb.toString())
     }
 
     /** Lee un nodo. Devuelve un objeto vacío si no existe (Firebase responde "null"). */
     fun leer(ruta: String): JSONObject {
-        val cuerpo = peticion("GET", ruta, null)
-        val t = cuerpo.trim()
+        val t = leerValor(ruta).trim()
         return if (t.isEmpty() || t == "null" || !t.startsWith("{")) JSONObject() else JSONObject(t)
     }
+
+    /** Contenido tal cual lo manda Firebase (sirve para valores sueltos). */
+    fun leerValor(ruta: String): String = peticion("GET", ruta, null)
 
     fun escribir(ruta: String, json: String) {
         peticion("PUT", ruta, json)
@@ -44,7 +47,17 @@ class FirebaseRest(
     }
 
     private fun peticion(metodo: String, ruta: String, cuerpo: String?): String {
-        val con = url(ruta).openConnection() as HttpURLConnection
+        val sinSesion = { PermisoDenegadoException("Sin sesión") }
+        return try {
+            enviar(metodo, ruta, cuerpo, token(false) ?: throw sinSesion())
+        } catch (_: PermisoDenegadoException) {
+            // Pudo ser un token vencido (reloj mal puesto): se renueva y se intenta una vez más
+            enviar(metodo, ruta, cuerpo, token(true) ?: throw sinSesion())
+        }
+    }
+
+    private fun enviar(metodo: String, ruta: String, cuerpo: String?, auth: String): String {
+        val con = url(ruta, auth).openConnection() as HttpURLConnection
         try {
             con.requestMethod = metodo
             con.connectTimeout = 8_000

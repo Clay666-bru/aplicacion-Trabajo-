@@ -15,6 +15,7 @@ import com.example.tallerelectricojesusarechiga.util.estado
 class OrdenesActivity : ListaActivity<Orden>() {
 
     override val titulo = R.string.ordenes_titulo
+    override val pestana = R.id.nav_ordenes
     override val textoBoton = R.string.orden_nueva
 
     override fun filtros() = listOf(
@@ -36,10 +37,10 @@ class OrdenesActivity : ListaActivity<Orden>() {
 
     override fun dibujar(item: Orden, v: ItemRegistroBinding) {
         v.icono.setImageResource(if (item.domicilio) R.drawable.ic_truck else R.drawable.ic_assignment)
-        v.txtTitulo.text = getString(R.string.orden_detalle, item.folio) + " · " + item.clienteNombre
+        v.txtTitulo.text = item.clienteNombre
         v.txtSubtitulo.text = item.equipo
         val lugar = getString(if (item.domicilio) R.string.ubicacion_domicilio else R.string.ubicacion_taller)
-        v.txtDetalle.text = listOf(item.falla, lugar).filter { it.isNotBlank() }.joinToString(" · ")
+        v.txtDetalle.text = listOf(item.falla, lugar, item.folio).filter { it.isNotBlank() }.joinToString(" · ")
         v.txtEstado.estado(item.estadoEnum.etiqueta, item.estadoEnum.color)
         v.txtExtra.text = Formatos.fecha(item.fechaIngreso)
     }

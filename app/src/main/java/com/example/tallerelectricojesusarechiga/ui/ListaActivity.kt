@@ -2,8 +2,10 @@ package com.example.tallerelectricojesusarechiga.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.StringRes
+import androidx.core.graphics.Insets
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -66,6 +68,9 @@ abstract class ListaActivity<T> : BaseActivity() {
     /** Filtros como (clave, etiqueta). El primero queda seleccionado. */
     protected open fun filtros(): List<Pair<String, String>> = emptyList()
 
+    /** Botón de la barra de abajo que corresponde a esta pantalla (null = no lleva barra). */
+    protected open val pestana: Int? = null
+
     protected abstract suspend fun cargar(): List<T>
     protected abstract fun dibujar(item: T, v: ItemRegistroBinding)
     protected abstract fun abrir(item: T)
@@ -78,7 +83,9 @@ abstract class ListaActivity<T> : BaseActivity() {
         super.onCreate(savedInstanceState)
         if (sinAcceso) return
         b = ActivityListaBinding.inflate(layoutInflater)
-        montar(b.root, getString(titulo))
+        montar(b.root, getString(titulo), atras = pestana == null)
+        pestana?.let { montarNavegacion(b.navegacion, it) }
+        b.navegacion.isVisible = pestana != null
 
         adapter = RegistroAdapter(::dibujar, ::abrir)
         b.lista.layoutManager = LinearLayoutManager(this)
@@ -119,6 +126,12 @@ abstract class ListaActivity<T> : BaseActivity() {
     override fun onResume() {
         super.onResume()
         recargar()
+    }
+
+    override fun aplicarInsets(root: View, appBar: View?, barras: Insets, teclado: Int) {
+        super.aplicarInsets(root, appBar, barras, teclado)
+        // Con el teclado abierto la barra estorba para ver los resultados
+        b.navegacion.isVisible = pestana != null && teclado == 0
     }
 
     protected fun recargar() {

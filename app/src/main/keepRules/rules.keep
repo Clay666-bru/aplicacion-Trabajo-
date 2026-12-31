@@ -15,3 +15,6 @@
 # Worker de sincronización (WorkManager lo crea por reflexión)
 -keep class com.example.tallerelectricojesusarechiga.data.sync.SyncWorker { <init>(...); }
 -keep class com.example.tallerelectricojesusarechiga.data.sync.RecordatorioWorker { <init>(...); }
+# WorkManager crea estas clases por reflexión con su constructor vacío
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class * extends androidx.work.InputMerger { <init>(); }

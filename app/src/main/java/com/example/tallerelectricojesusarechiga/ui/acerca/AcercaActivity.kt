@@ -9,10 +9,9 @@ import com.example.tallerelectricojesusarechiga.util.Contacto
 /** Publicidad y contacto del taller (img_servicios e img_flyer). */
 class AcercaActivity : BaseActivity() {
 
-    override val soloTecnicos = false
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (sinAcceso) return
         val b = ActivityAcercaBinding.inflate(layoutInflater)
         montar(b.root, getString(R.string.acerca_titulo))
         b.btnWhatsapp.setOnClickListener {

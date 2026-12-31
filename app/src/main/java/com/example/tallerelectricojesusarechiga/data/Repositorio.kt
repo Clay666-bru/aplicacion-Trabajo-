@@ -17,6 +17,7 @@ import com.example.tallerelectricojesusarechiga.data.model.Pago
 import com.example.tallerelectricojesusarechiga.data.model.Refaccion
 import com.example.tallerelectricojesusarechiga.data.remote.FirebaseRest
 import com.example.tallerelectricojesusarechiga.data.remote.PermisoDenegadoException
+import com.example.tallerelectricojesusarechiga.data.seguridad.Sesion
 import com.example.tallerelectricojesusarechiga.data.sync.SyncWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -43,6 +44,10 @@ object Repositorio {
     const val FIRMAS = "firmas"
     const val MANTENIMIENTOS = "mantenimientos"
 
+    lateinit var url: String
+        private set
+    lateinit var nodo: String
+        private set
     private lateinit var app: Context
     private lateinit var rest: FirebaseRest
     private lateinit var local: AlmacenOffline
@@ -54,15 +59,24 @@ object Repositorio {
 
     fun init(context: Context) {
         app = context.applicationContext
-        rest = FirebaseRest(
-            app.getString(R.string.firebase_url),
-            app.getString(R.string.firebase_nodo),
-            app.getString(R.string.firebase_auth)
-        )
+        url = app.getString(R.string.firebase_url)
+        nodo = app.getString(R.string.firebase_nodo)
+        rest = FirebaseRest(url, nodo, Sesion::token)
         local = AlmacenOffline(app)
     }
 
     fun pendientes(): Int = local.pendientes()
+
+    /** Cambios que Firebase no aceptó y siguen guardados en el teléfono. */
+    fun rechazados(): Int = local.rechazados()
+
+    fun reintentarRechazados() = local.reintentarRechazados()
+
+    /** Borra copias, cola, fotos temporales y recibos de este teléfono. */
+    fun borrarDatosLocales() {
+        local.borrarTodo()
+        app.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+    }
 
     private fun hayRed(): Boolean {
         val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
@@ -78,6 +92,7 @@ object Repositorio {
 
     /** Sube la cola de cambios pendientes. Devuelve true si quedó vacía. */
     suspend fun sincronizar(): Boolean = withContext(Dispatchers.IO) {
+        if (!Sesion.activa) return@withContext false
         if (!hayRed()) {
             conexion = EstadoConexion.SIN_RED
             return@withContext local.pendientes() == 0
@@ -89,6 +104,14 @@ object Repositorio {
                     if (op.metodo == Operacion.DELETE) rest.borrar(op.ruta)
                     else rest.escribir(op.ruta, op.cuerpo ?: "{}")
                     local.quitar(op)
+                } catch (e: PermisoDenegadoException) {
+                    if (Sesion.comprobar() == Sesion.Acceso.AUTORIZADO) {
+                        // La cuenta está bien: lo que no se aceptó fue este registro en particular
+                        local.apartar(op)
+                        continue
+                    }
+                    registrarError(e)
+                    return@withLock false
                 } catch (e: Exception) {
                     registrarError(e)
                     return@withLock false
@@ -105,9 +128,11 @@ object Repositorio {
      */
     suspend fun leer(coleccion: String): JSONObject = withContext(Dispatchers.IO) {
         sincronizar()
-        if (hayRed() && !local.hayPendientesEn(coleccion)) {
+        if (Sesion.activa && hayRed() && !local.hayPendientesEn(coleccion)) {
             try {
                 val remoto = rest.leer(coleccion)
+                // Si cerraron la sesión mientras bajaba, no se vuelve a dejar nada en el teléfono
+                if (!Sesion.activa) return@withContext JSONObject()
                 local.guardarColeccion(coleccion, remoto)
                 conexion = EstadoConexion.EN_LINEA
                 return@withContext remoto

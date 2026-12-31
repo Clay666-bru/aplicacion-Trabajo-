@@ -17,8 +17,8 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.example.tallerelectricojesusarechiga.R
-import com.example.tallerelectricojesusarechiga.data.Acceso
 import com.example.tallerelectricojesusarechiga.data.Repositorio
+import com.example.tallerelectricojesusarechiga.data.seguridad.Sesion
 import com.example.tallerelectricojesusarechiga.ui.ListaActivity
 import com.example.tallerelectricojesusarechiga.ui.mantenimiento.MantenimientosActivity
 import java.util.Calendar
@@ -32,8 +32,8 @@ import java.util.concurrent.TimeUnit
 class RecordatorioWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        // Sólo en teléfonos del taller (desbloqueados con el PIN), nunca en el de un cliente
-        if (!Acceso.desbloqueado(applicationContext)) return Result.success()
+        // Sólo en teléfonos con la sesión de un técnico
+        if (!Sesion.activa) return Result.success()
         val lista = try {
             Repositorio.mantenimientos()
         } catch (_: Exception) {

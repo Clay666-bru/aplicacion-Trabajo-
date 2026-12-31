@@ -33,6 +33,16 @@ enum class EstadoOrden(val clave: String, @StringRes val etiqueta: Int, @ColorRe
     LISTO("listo", R.string.estado_listo, R.color.estado_listo),
     ENTREGADO("entregado", R.string.estado_entregado, R.color.estado_entregado);
 
+    /** El paso normal que sigue en la reparación, o null si ya se entregó. */
+    val siguiente: EstadoOrden?
+        get() = when (this) {
+            RECIBIDO -> DIAGNOSTICO
+            DIAGNOSTICO, ESPERANDO_REFACCION -> REPARACION
+            REPARACION -> LISTO
+            LISTO -> ENTREGADO
+            ENTREGADO -> null
+        }
+
     companion object {
         fun de(clave: String) = entries.firstOrNull { it.clave == clave } ?: RECIBIDO
     }
@@ -120,7 +130,7 @@ data class Orden(
     val venceGarantia get() = if (fechaEntrega > 0) fechaEntrega + garantiaDias * DIA_MS else 0L
     val garantiaVigente get() = fechaEntrega > 0 && System.currentTimeMillis() <= venceGarantia
 
-    /** Cambia el estado y deja rastro en el historial (lo ve el cliente en el portal). */
+    /** Cambia el estado y deja rastro en el historial. */
     fun cambiarEstado(nuevo: EstadoOrden) {
         if (nuevo.clave == estado && historial.isNotEmpty()) return
         estado = nuevo.clave

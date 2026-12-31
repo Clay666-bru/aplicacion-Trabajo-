@@ -111,6 +111,15 @@
                     </LinearLayout>
                 </HorizontalScrollView>
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSiguiente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margen_chico"
+                    android:minHeight="56dp"
+                    app:icon="@drawable/ic_chevron"
+                    app:iconGravity="end" />
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

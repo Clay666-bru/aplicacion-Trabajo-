@@ -12,12 +12,14 @@ object Formatos {
     private val fecha = SimpleDateFormat("dd/MM/yyyy", mx)
     private val fechaHora = SimpleDateFormat("dd/MM/yyyy HH:mm", mx)
     private val hora = SimpleDateFormat("HH:mm", mx)
+    private val dia = SimpleDateFormat("EEEE d 'de' MMMM", mx)
     private val diaLargo = SimpleDateFormat("EEEE d 'de' MMMM, HH:mm", mx)
 
     fun dinero(v: Double): String = moneda.format(v)
     fun fecha(ms: Long): String = if (ms <= 0) "—" else fecha.format(Date(ms))
     fun fechaHora(ms: Long): String = if (ms <= 0) "—" else fechaHora.format(Date(ms))
     fun hora(ms: Long): String = hora.format(Date(ms))
+    fun dia(ms: Long): String = dia.format(Date(ms))
     fun diaLargo(ms: Long): String = diaLargo.format(Date(ms))
 
     fun esHoy(ms: Long): Boolean {

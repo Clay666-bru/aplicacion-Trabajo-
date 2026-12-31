@@ -96,6 +96,9 @@ class OrdenFormActivity : BaseActivity() {
         b.txtSerie.doAfterTextChanged { revisarRepetidos() }
         b.txtModelo.doAfterTextChanged { revisarRepetidos() }
         b.btnGuardar.setOnClickListener { guardar() }
+        b.btnMasDatos.setOnClickListener { mostrarMasDatos(!b.contMasDatos.isVisible) }
+        // Al editar se ve todo; en una orden nueva sólo lo indispensable
+        mostrarMasDatos(id != null)
 
         uriFoto = savedInstanceState?.getString(ESTADO_URI_FOTO)?.let(Uri::parse)
         b.listaFotos.layoutManager = GridLayoutManager(this, 3)
@@ -111,6 +114,11 @@ class OrdenFormActivity : BaseActivity() {
             otrasOrdenes = Repositorio.ordenes().filter { it.id != orden.id }
             cargarClientes(intent.getStringExtra(Extras.CLIENTE_ID) ?: orden.clienteId)
         }
+    }
+
+    private fun mostrarMasDatos(si: Boolean) {
+        b.contMasDatos.isVisible = si
+        b.btnMasDatos.setText(if (si) R.string.orden_menos_datos else R.string.orden_mas_datos)
     }
 
     private fun etiqueta(c: Cliente) = if (c.telefono.isBlank()) c.nombre else "${c.nombre} · ${c.telefono}"

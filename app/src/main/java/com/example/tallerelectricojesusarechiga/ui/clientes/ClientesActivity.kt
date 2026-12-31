@@ -15,6 +15,7 @@ import com.example.tallerelectricojesusarechiga.util.estado
 class ClientesActivity : ListaActivity<Cliente>() {
 
     override val titulo = R.string.clientes_titulo
+    override val pestana = R.id.nav_clientes
     override val textoBoton = R.string.cliente_nuevo
     private var ordenesPorCliente: Map<String, List<Orden>> = emptyMap()
 

@@ -1,16 +1,122 @@
 {
   "rules": {
+    ".read": false,
+    ".write": false,
     "perros": {
       ".read": true
     },
     "taller": {
-      ".read": true,
-      ".write": true,
+      "tecnicos": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      },
+      "clientes": {
+        ".read": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists()",
+        "$id": {
+          ".write": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists() && $id.length <= 40",
+          ".validate": "newData.child('nombre').isString() && newData.child('nombre').val().length > 0 && newData.child('nombre').val().length <= 200",
+          "$campo": {
+            ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 5000)"
+          }
+        }
+      },
       "ordenes": {
-        ".indexOn": ["folio", "clienteId", "estado"]
+        ".read": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists()",
+        ".indexOn": [
+          "folio",
+          "clienteId",
+          "estado"
+        ],
+        "$id": {
+          ".write": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists() && $id.length <= 40",
+          ".validate": "newData.child('folio').isString() && newData.child('folio').val().length <= 40 && newData.child('clienteId').isString() && newData.child('clienteId').val().length <= 40 && newData.child('estado').isString() && newData.child('estado').val().length <= 40",
+          "$campo": {
+            ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 5000)"
+          }
+        }
       },
       "citas": {
-        ".indexOn": ["fecha", "zona"]
+        ".read": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists()",
+        ".indexOn": [
+          "fecha",
+          "zona"
+        ],
+        "$id": {
+          ".write": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists() && $id.length <= 40",
+          ".validate": "newData.child('fecha').isNumber() && newData.child('estado').isString() && newData.child('estado').val().length <= 40",
+          "$campo": {
+            ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 5000)"
+          }
+        }
+      },
+      "refacciones": {
+        ".read": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists()",
+        "$id": {
+          ".write": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists() && $id.length <= 40",
+          ".validate": "newData.child('nombre').isString() && newData.child('nombre').val().length > 0 && newData.child('nombre').val().length <= 200",
+          "$campo": {
+            ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 5000)"
+          }
+        }
+      },
+      "cotizaciones": {
+        ".read": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists()",
+        "$id": {
+          ".write": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists() && $id.length <= 40",
+          ".validate": "newData.child('folio').isString() && newData.child('folio').val().length <= 40 && newData.child('ordenId').isString() && newData.child('ordenId').val().length <= 40",
+          "$campo": {
+            ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 5000)"
+          }
+        }
+      },
+      "pagos": {
+        ".read": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists()",
+        "$id": {
+          ".write": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists() && $id.length <= 40",
+          ".validate": "newData.child('folio').isString() && newData.child('folio').val().length <= 40 && newData.child('monto').isNumber() && newData.child('monto').val() >= 0 && newData.child('fecha').isNumber()",
+          "$campo": {
+            ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 5000)"
+          }
+        }
+      },
+      "mantenimientos": {
+        ".read": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists()",
+        "$id": {
+          ".write": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists() && $id.length <= 40",
+          ".validate": "newData.child('aparato').isString() && newData.child('aparato').val().length <= 200 && newData.child('proximo').isNumber()",
+          "$campo": {
+            ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 5000)"
+          }
+        }
+      },
+      "firmas": {
+        ".read": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists()",
+        "$id": {
+          ".write": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists() && $id.length <= 40",
+          ".validate": "newData.child('imagen').isString() && newData.child('imagen').val().length <= 3000000",
+          "imagen": {
+            ".validate": "newData.isString()"
+          },
+          "$campo": {
+            ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 5000)"
+          }
+        }
+      },
+      "evidencias": {
+        ".read": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists()",
+        "$ordenId": {
+          ".write": "auth != null && root.child('taller/tecnicos').child(auth.uid).exists() && $ordenId.length <= 40",
+          "$id": {
+            ".validate": "newData.child('imagen').isString() && newData.child('imagen').val().length <= 3000000",
+            "imagen": {
+              ".validate": "newData.isString()"
+            },
+            "$campo": {
+              ".validate": "newData.hasChildren() || newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 5000)"
+            }
+          }
+        }
       }
     }
   }

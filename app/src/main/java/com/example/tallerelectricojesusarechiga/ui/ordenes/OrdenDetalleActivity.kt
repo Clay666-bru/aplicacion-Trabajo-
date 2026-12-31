@@ -86,6 +86,7 @@ class OrdenDetalleActivity : BaseActivity() {
             cambiarEstado(nuevo)
         }
 
+        b.btnSiguiente.setOnClickListener { orden?.estadoEnum?.siguiente?.let(::cambiarEstado) }
         b.btnLlamar.setOnClickListener { orden?.let { Contacto.llamar(this, it.clienteTelefono) } }
         b.btnWhatsapp.setOnClickListener { orden?.let { Contacto.whatsapp(this, it.clienteTelefono, mensajeEstado(it)) } }
         b.btnMapa.setOnClickListener { orden?.let { Contacto.mapa(this, it.direccion) } }
@@ -164,6 +165,9 @@ class OrdenDetalleActivity : BaseActivity() {
         titulo(getString(R.string.orden_detalle, o.folio))
         b.txtFolio.text = o.folio
         b.txtEstado.estado(o.estadoEnum.etiqueta, o.estadoEnum.color)
+        val siguiente = o.estadoEnum.siguiente
+        b.btnSiguiente.isVisible = siguiente != null
+        if (siguiente != null) b.btnSiguiente.text = getString(R.string.orden_siguiente, getString(siguiente.etiqueta))
         b.txtCliente.text = o.clienteNombre
         b.txtTelefono.text = o.clienteTelefono
         b.btnMapa.isVisible = o.domicilio && o.direccion.isNotBlank()

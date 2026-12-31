@@ -11,6 +11,7 @@
 
 # Configuración local: aquí va la URL de Firebase (firebase.url), NO se sube
 local.properties
+google-services.json
 
 # APK y llaves de firma: se generan en cada máquina
 apk/

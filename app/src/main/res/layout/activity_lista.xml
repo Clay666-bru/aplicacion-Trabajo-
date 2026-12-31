@@ -120,6 +120,19 @@
             android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/margen_pantalla"
             android:text="@string/agregar"
-            app:icon="@drawable/ic_add" />
+            android:textColor="@color/blanco"
+            app:backgroundTint="@color/azul_marca"
+            app:icon="@drawable/ic_add"
+            app:iconTint="@color/blanco" />
     </FrameLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navegacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/superficie"
+        android:visibility="gone"
+        app:labelVisibilityMode="labeled"
+        app:elevation="0dp"
+        app:menu="@menu/menu_navegacion" />
 </LinearLayout>

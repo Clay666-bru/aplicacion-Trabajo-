@@ -20,6 +20,7 @@ import java.util.Calendar
 class AgendaActivity : ListaActivity<Cita>() {
 
     override val titulo = R.string.agenda_titulo
+    override val pestana = R.id.nav_agenda
     override val textoBoton = R.string.cita_nueva
 
     override fun onCreate(savedInstanceState: Bundle?) {
