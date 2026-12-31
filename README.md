@@ -7,7 +7,7 @@ App Android para **Taller Eléctrico y Refrigeración Arechigas** (Mazatlán, Si
 - **Sin conexión:** todo se guarda primero en el teléfono y se sube solo cuando regresa la señal.
 - **Recursos:** todo está separado en `res` (textos, colores, medidas, listas, imágenes e iconos).
 
-**⬇️ Instalar la app:** el APK de la versión 2.1 no se publica aquí; se entrega directamente al personal del taller. El de [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases) es la versión 1.0: ya no sincroniza, porque la base de datos ahora está cerrada.
+**⬇️ Instalar la app:** el APK de la versión 2.1 no se publica aquí; se entrega directamente al personal del taller. Los teléfonos que sigan con la versión 1.0 ya no sincronizan y hay que actualizarlos.
 
 | Primera vez en el teléfono | PIN de cada día | Inicio |
 |---|---|---|
@@ -239,7 +239,7 @@ app/src/main/
    - Cambio de PIN desde el panel.
    - El recordatorio diario solo llega a teléfonos del taller.
 7. **Repositorio.** La URL de Firebase se movió a `local.properties` para no publicarla. La configuración local queda fuera de git. Se agregó este README con capturas.
-8. **Release v1.0.** El APK de la 1.0 se publicó en [Releases](https://github.com/Clay666-bru/aplicacion-Trabajo-/releases), no dentro del código.
+8. **Versión 1.0.** Su APK se publicó en Releases y se retiró al salir la 2.1, porque ya no sincroniza.
 9. **Versión 2.0: seguridad y navegación.**
    - Cuentas de Firebase Authentication, lista de técnicos y reglas cerradas. Sustituyen al PIN compartido.
    - PIN por teléfono, huella digital, bloqueo automático y datos cifrados.
